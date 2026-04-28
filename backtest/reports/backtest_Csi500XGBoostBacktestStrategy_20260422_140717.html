@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>回测报告 - 000001.SZ, 000006.SZ, 000007.SZ, 000009.SZ, 000011.SZ ...共500只</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#333; }
+.header { background:linear-gradient(135deg,#1a1a2e,#16213e); color:#fff; padding:30px 40px; }
+.header h1 { font-size:24px; margin-bottom:8px; }
+.header .meta { font-size:14px; color:#a0aec0; }
+.container { max-width:1400px; margin:20px auto; padding:0 20px; }
+
+/* 指标卡片网格 */
+.metrics { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:24px; }
+.metric { background:#fff; border-radius:8px; padding:16px; text-align:center;
+           box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.metric .label { font-size:12px; color:#718096; margin-bottom:6px; }
+.metric .value { font-size:20px; font-weight:700; }
+.metric .value.pos { color:#e53e3e; }
+.metric .value.neg { color:#38a169; }
+
+/* 图表容器 */
+.chart-box { background:#fff; border-radius:8px; padding:20px; margin-bottom:24px;
+              box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.chart-box h2 { font-size:16px; margin-bottom:12px; color:#2d3748; }
+
+/* 表格 */
+.table-box { background:#fff; border-radius:8px; padding:20px; margin-bottom:24px;
+              box-shadow:0 1px 3px rgba(0,0,0,0.08); overflow-x:auto; }
+.table-box h2 { font-size:16px; margin-bottom:12px; color:#2d3748; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:#edf2f7; padding:10px 8px; text-align:left; font-weight:600;
+     border-bottom:2px solid #cbd5e0; white-space:nowrap; }
+td { padding:8px; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+tr:hover { background:#f7fafc; }
+.pos { color:#e53e3e; }
+.neg { color:#38a169; }
+
+/* Tab切换 */
+.tabs { display:flex; gap:0; margin-bottom:0; }
+.tab { padding:10px 24px; cursor:pointer; background:#edf2f7; border:none;
+        font-size:14px; font-weight:600; color:#718096; border-radius:8px 8px 0 0; }
+.tab.active { background:#fff; color:#2d3748; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 策略回测报告</h1>
+  <div class="meta">标的：000001.SZ, 000006.SZ, 000007.SZ, 000009.SZ, 000011.SZ ...共500只 | 基准：000300.SH | 周期：20250701 ~ 20250731 | 初始资金：200,000元</div>
+</div>
+
+<div class="container">
+
+<!-- ======== 收益概述指标卡 ======== -->
+<div class="metrics">
+  <div class="metric">
+    <div class="label">策略收益</div>
+    <div class="value pos">2.35%</div>
+  </div>
+  <div class="metric">
+    <div class="label">策略年化收益</div>
+    <div class="value pos">29.02%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额收益</div>
+    <div class="value neg">-1.02%</div>
+  </div>
+  <div class="metric">
+    <div class="label">基准收益</div>
+    <div class="value pos">3.37%</div>
+  </div>
+  <div class="metric">
+    <div class="label">阿尔法</div>
+    <div class="value">0.063</div>
+  </div>
+  <div class="metric">
+    <div class="label">贝塔</div>
+    <div class="value">0.515</div>
+  </div>
+  <div class="metric">
+    <div class="label">夏普比率</div>
+    <div class="value">1.975</div>
+  </div>
+  <div class="metric">
+    <div class="label">索提诺比率</div>
+    <div class="value">2.325</div>
+  </div>
+  <div class="metric">
+    <div class="label">胜率</div>
+    <div class="value">80.0%</div>
+  </div>
+  <div class="metric">
+    <div class="label">盈亏比</div>
+    <div class="value">2.346</div>
+  </div>
+  <div class="metric">
+    <div class="label">最大回撤</div>
+    <div class="value neg">2.43%</div>
+  </div>
+  <div class="metric">
+    <div class="label">信息比率</div>
+    <div class="value">-0.867</div>
+  </div>
+</div>
+
+<!-- 第二行指标 -->
+<div class="metrics">
+  <div class="metric">
+    <div class="label">日均超额收益</div>
+    <div class="value">-0.0442%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额最大回撤</div>
+    <div class="value">2.78%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额夏普比率</div>
+    <div class="value">-0.899</div>
+  </div>
+  <div class="metric">
+    <div class="label">日胜率</div>
+    <div class="value">47.8%</div>
+  </div>
+  <div class="metric">
+    <div class="label">盈利 / 亏损次数</div>
+    <div class="value">12 / 3</div>
+  </div>
+  <div class="metric">
+    <div class="label">策略 / 基准波动率</div>
+    <div class="value">0.123 / 0.093</div>
+  </div>
+</div>
+
+<!-- ======== 收益走势图 ======== -->
+<div class="chart-box">
+  <h2>收益走势（策略 vs 沪深300 vs 超额收益）</h2>
+  <div id="equityChart" style="height:420px;"></div>
+</div>
+
+<!-- ======== Tab区：交易详情 / 每日持仓 ======== -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('trades')">交易详情</button>
+  <button class="tab" onclick="switchTab('positions')">每日持仓&收益</button>
+</div>
+
+<div id="tab-trades" class="tab-content active table-box">
+  <h2>交易详情</h2>
+  <table>
+    <thead><tr>
+      <th>日期</th><th>委托时间</th><th>标的</th><th>交易类型</th>
+      <th>下单类型</th><th>成交数量</th><th>成交价</th><th>成交额</th>
+      <th>手续费</th><th>平仓盈亏</th>
+    </tr></thead>
+    <tbody><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>001965.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3300</td>
+            <td>12.05</td><td>39771.73</td>
+            <td>15.91</td><td></td>
+        </tr><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>001387.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2900</td>
+            <td>13.71</td><td>39769.73</td>
+            <td>15.91</td><td></td>
+        </tr><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>002572.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2900</td>
+            <td>13.76</td><td>39914.87</td>
+            <td>15.97</td><td></td>
+        </tr><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>002007.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2500</td>
+            <td>15.87</td><td>39664.62</td>
+            <td>15.87</td><td></td>
+        </tr><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>001239.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2600</td>
+            <td>14.92</td><td>38804.77</td>
+            <td>15.52</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>001965.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3300</td>
+            <td>11.93</td><td>-39362.6</td>
+            <td>35.43</td><td>-444.56</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>001387.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2900</td>
+            <td>14.06</td><td>-40762.2</td>
+            <td>36.69</td><td>955.78</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002572.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2900</td>
+            <td>14.36</td><td>-41631.33</td>
+            <td>37.47</td><td>1678.98</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002007.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2500</td>
+            <td>15.89</td><td>-39735.22</td>
+            <td>35.76</td><td>34.84</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>001239.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2600</td>
+            <td>15.29</td><td>-39766.19</td>
+            <td>35.79</td><td>925.64</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>000860.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2500</td>
+            <td>15.86</td><td>39639.6</td>
+            <td>15.86</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>000411.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3700</td>
+            <td>10.96</td><td>40555.51</td>
+            <td>16.22</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>000708.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3200</td>
+            <td>12.6</td><td>40328.29</td>
+            <td>16.13</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>001366.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3200</td>
+            <td>12.58</td><td>40264.22</td>
+            <td>16.11</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>001376.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3300</td>
+            <td>12.31</td><td>40630.59</td>
+            <td>16.25</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>000860.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2500</td>
+            <td>15.64</td><td>-39110.85</td>
+            <td>35.2</td><td>-563.95</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>000411.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3700</td>
+            <td>11.2</td><td>-41435.52</td>
+            <td>37.29</td><td>842.72</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>000708.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3200</td>
+            <td>12.77</td><td>-40855.1</td>
+            <td>36.77</td><td>490.05</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>001366.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3200</td>
+            <td>12.67</td><td>-40535.42</td>
+            <td>36.48</td><td>234.72</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>001376.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3300</td>
+            <td>12.32</td><td>-40648.31</td>
+            <td>36.58</td><td>-18.86</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002007.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2500</td>
+            <td>16.25</td><td>40615.57</td>
+            <td>16.25</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002275.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2700</td>
+            <td>14.89</td><td>40216.18</td>
+            <td>16.09</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>000708.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3200</td>
+            <td>12.79</td><td>40936.9</td>
+            <td>16.37</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>001376.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>3300</td>
+            <td>12.34</td><td>40729.69</td>
+            <td>16.29</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>000902.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2900</td>
+            <td>13.96</td><td>40495.45</td>
+            <td>16.2</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002007.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2500</td>
+            <td>16.78</td><td>-41958.0</td>
+            <td>37.76</td><td>1304.67</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002275.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2700</td>
+            <td>14.97</td><td>-40405.55</td>
+            <td>36.36</td><td>153.02</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>000708.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3200</td>
+            <td>13.31</td><td>-42581.38</td>
+            <td>38.32</td><td>1606.16</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>001376.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-3300</td>
+            <td>12.54</td><td>-41373.59</td>
+            <td>37.24</td><td>606.66</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>000902.SZ</td><td>卖</td>
+            <td>次日开盘价</td><td>-2900</td>
+            <td>14.26</td><td>-41341.62</td>
+            <td>37.21</td><td>808.95</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002275.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2700</td>
+            <td>14.99</td><td>40486.45</td>
+            <td>16.19</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002034.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2300</td>
+            <td>17.45</td><td>40129.09</td>
+            <td>16.05</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002590.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2900</td>
+            <td>14.03</td><td>40698.66</td>
+            <td>16.28</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>000860.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2600</td>
+            <td>16.08</td><td>41797.76</td>
+            <td>16.72</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002698.SZ</td><td>买</td>
+            <td>次日开盘价</td><td>2500</td>
+            <td>16.46</td><td>41141.1</td>
+            <td>16.46</td><td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div id="tab-positions" class="tab-content table-box">
+  <h2>每日持仓&收益</h2>
+  <table>
+    <thead><tr>
+      <th>日期</th><th>标的</th><th>数量</th><th>收盘价/结算价</th>
+      <th>市值/价值</th><th>盈亏/逐笔浮盈</th>
+    </tr></thead>
+    <tbody><tr>
+                <td>2025-07-07</td><td>001965.SZ</td>
+                <td>3300股</td><td>12.09</td>
+                <td>39897.0</td>
+                <td class="pos">125.27</td>
+            </tr><tr>
+                <td>2025-07-08</td><td>001965.SZ</td>
+                <td>3300股</td><td>12.01</td>
+                <td>39633.0</td>
+                <td class="neg">-138.73</td>
+            </tr><tr>
+                <td>2025-07-09</td><td>001965.SZ</td>
+                <td>3300股</td><td>12.13</td>
+                <td>40029.0</td>
+                <td class="pos">257.27</td>
+            </tr><tr>
+                <td>2025-07-10</td><td>001965.SZ</td>
+                <td>3300股</td><td>12.05</td>
+                <td>39765.0</td>
+                <td class="neg">-6.73</td>
+            </tr><tr>
+                <td>2025-07-11</td><td>001965.SZ</td>
+                <td>3300股</td><td>11.94</td>
+                <td>39402.0</td>
+                <td class="neg">-369.73</td>
+            </tr><tr>
+                <td>2025-07-14</td><td>000860.SZ</td>
+                <td>2500股</td><td>15.84</td>
+                <td>39600.0</td>
+                <td class="neg">-39.6</td>
+            </tr><tr>
+                <td>2025-07-15</td><td>000860.SZ</td>
+                <td>2500股</td><td>15.48</td>
+                <td>38700.0</td>
+                <td class="neg">-939.6</td>
+            </tr><tr>
+                <td>2025-07-16</td><td>000860.SZ</td>
+                <td>2500股</td><td>15.59</td>
+                <td>38975.0</td>
+                <td class="neg">-664.6</td>
+            </tr><tr>
+                <td>2025-07-17</td><td>000860.SZ</td>
+                <td>2500股</td><td>15.57</td>
+                <td>38925.0</td>
+                <td class="neg">-714.6</td>
+            </tr><tr>
+                <td>2025-07-18</td><td>000860.SZ</td>
+                <td>2500股</td><td>15.65</td>
+                <td>39125.0</td>
+                <td class="neg">-514.6</td>
+            </tr><tr>
+                <td>2025-07-21</td><td>002007.SZ</td>
+                <td>2500股</td><td>16.3</td>
+                <td>40750.0</td>
+                <td class="pos">134.43</td>
+            </tr><tr>
+                <td>2025-07-22</td><td>002007.SZ</td>
+                <td>2500股</td><td>16.46</td>
+                <td>41150.0</td>
+                <td class="pos">534.43</td>
+            </tr><tr>
+                <td>2025-07-23</td><td>002007.SZ</td>
+                <td>2500股</td><td>16.36</td>
+                <td>40900.0</td>
+                <td class="pos">284.43</td>
+            </tr><tr>
+                <td>2025-07-24</td><td>002007.SZ</td>
+                <td>2500股</td><td>16.92</td>
+                <td>42300.0</td>
+                <td class="pos">1684.43</td>
+            </tr><tr>
+                <td>2025-07-25</td><td>002007.SZ</td>
+                <td>2500股</td><td>16.8</td>
+                <td>42000.0</td>
+                <td class="pos">1384.43</td>
+            </tr><tr>
+                <td>2025-07-28</td><td>002275.SZ</td>
+                <td>2700股</td><td>14.99</td>
+                <td>40473.0</td>
+                <td class="neg">-13.45</td>
+            </tr><tr>
+                <td>2025-07-29</td><td>002275.SZ</td>
+                <td>2700股</td><td>15.1</td>
+                <td>40770.0</td>
+                <td class="pos">283.55</td>
+            </tr><tr>
+                <td>2025-07-30</td><td>002275.SZ</td>
+                <td>2700股</td><td>15.23</td>
+                <td>41121.0</td>
+                <td class="pos">634.55</td>
+            </tr><tr>
+                <td>2025-07-31</td><td>002275.SZ</td>
+                <td>2700股</td><td>15.09</td>
+                <td>40743.0</td>
+                <td class="pos">256.55</td>
+            </tr></tbody>
+  </table>
+</div>
+
+</div><!-- container -->
+
+<script>
+// Tab切换
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ECharts收益走势图
+var dates = ['2025-07-01', '2025-07-02', '2025-07-03', '2025-07-04', '2025-07-07', '2025-07-08', '2025-07-09', '2025-07-10', '2025-07-11', '2025-07-14', '2025-07-15', '2025-07-16', '2025-07-17', '2025-07-18', '2025-07-21', '2025-07-22', '2025-07-23', '2025-07-24', '2025-07-25', '2025-07-28', '2025-07-29', '2025-07-30', '2025-07-31'];
+var equity = [200000.0, 200000.0, 200000.0, 200000.0, 202593.09, 202985.09, 204584.09, 204078.09, 203668.09, 204078.71, 201007.71, 202864.71, 203167.71, 203865.71, 207026.61, 209646.61, 207811.61, 209795.61, 209102.61, 209136.1, 208252.1, 207127.1, 204705.1];
+var bench = [200000.0, 200046.81, 201283.65, 202000.7, 201136.9, 202824.96, 202467.23, 203411.94, 203654.54, 203799.66, 203870.5, 203268.77, 204653.03, 205873.38, 207245.95, 208937.7, 208978.81, 210463.47, 209353.92, 209793.25, 210615.03, 210575.12, 206737.88];
+var excess = [0.0, -0.0234, -0.6418, -1.0004, 0.7281, 0.0801, 1.0584, 0.3331, 0.0068, 0.1395, -1.4314, -0.202, -0.7427, -1.0038, -0.1097, 0.3545, -0.5836, -0.3339, -0.1257, -0.3286, -1.1815, -1.724, -1.0164];
+
+// 转为收益率(%)
+var strategyRet = equity.map(function(v){ return ((v / equity[0]) - 1) * 100; });
+var benchRet = bench.length > 0 ? bench.map(function(v){ return ((v / bench[0]) - 1) * 100; }) : [];
+
+var chart = echarts.init(document.getElementById('equityChart'));
+var series = [
+  { name:'策略收益', type:'line', data:strategyRet, lineStyle:{width:2},
+     itemStyle:{color:'#e53e3e'}, showSymbol:false },
+];
+if (benchRet.length > 0) {
+  series.push({ name:'沪深300', type:'line', data:benchRet, lineStyle:{width:2},
+     itemStyle:{color:'#3182ce'}, showSymbol:false });
+}
+if (excess.length > 0) {
+  series.push({ name:'超额收益', type:'line', data:excess, lineStyle:{width:1.5, type:'dashed'},
+     itemStyle:{color:'#38a169'}, showSymbol:false, yAxisIndex:0 });
+}
+
+chart.setOption({
+  tooltip: { trigger:'axis',
+    formatter: function(params) {
+      var s = params[0].name + '<br/>';
+      params.forEach(function(p) {
+        s += p.marker + p.seriesName + ': ' + p.value.toFixed(2) + '%<br/>';
+      });
+      return s;
+    }
+  },
+  legend: { top:0 },
+  grid: { left:'3%', right:'3%', bottom:'10%', containLabel:true },
+  xAxis: { type:'category', data:dates, axisLabel:{rotate:30} },
+  yAxis: { type:'value', axisLabel:{formatter:'{value}%'} },
+  dataZoom: [{ type:'inside' }, { type:'slider' }],
+  series: series
+});
+window.addEventListener('resize', function(){ chart.resize(); });
+</script>
+
+</body>
+</html>

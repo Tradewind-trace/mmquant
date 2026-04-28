@@ -1,0 +1,3373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>回测报告 - 001326.SZ, 601188.SH, 002103.SZ, 002625.SZ, 001979.SZ ...共3492只</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#333; }
+.header { background:linear-gradient(135deg,#1a1a2e,#16213e); color:#fff; padding:30px 40px; }
+.header h1 { font-size:24px; margin-bottom:8px; }
+.header .meta { font-size:14px; color:#a0aec0; }
+.container { max-width:1400px; margin:20px auto; padding:0 20px; }
+
+/* 指标卡片网格 */
+.metrics { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:24px; }
+.metric { background:#fff; border-radius:8px; padding:16px; text-align:center;
+           box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.metric .label { font-size:12px; color:#718096; margin-bottom:6px; }
+.metric .value { font-size:20px; font-weight:700; }
+.metric .value.pos { color:#e53e3e; }
+.metric .value.neg { color:#38a169; }
+
+/* 图表容器 */
+.chart-box { background:#fff; border-radius:8px; padding:20px; margin-bottom:24px;
+              box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.chart-box h2 { font-size:16px; margin-bottom:12px; color:#2d3748; }
+
+/* 表格 */
+.table-box { background:#fff; border-radius:8px; padding:20px; margin-bottom:24px;
+              box-shadow:0 1px 3px rgba(0,0,0,0.08); overflow-x:auto; }
+.table-box h2 { font-size:16px; margin-bottom:12px; color:#2d3748; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:#edf2f7; padding:10px 8px; text-align:left; font-weight:600;
+     border-bottom:2px solid #cbd5e0; white-space:nowrap; }
+td { padding:8px; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+tr:hover { background:#f7fafc; }
+.pos { color:#e53e3e; }
+.neg { color:#38a169; }
+
+/* Tab切换 */
+.tabs { display:flex; gap:0; margin-bottom:0; }
+.tab { padding:10px 24px; cursor:pointer; background:#edf2f7; border:none;
+        font-size:14px; font-weight:600; color:#718096; border-radius:8px 8px 0 0; }
+.tab.active { background:#fff; color:#2d3748; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 策略回测报告</h1>
+  <div class="meta">标的：001326.SZ, 601188.SH, 002103.SZ, 002625.SZ, 001979.SZ ...共3492只 | 基准：000300.SH | 周期：20240101 ~ 20260322 | 初始资金：100,000元</div>
+</div>
+
+<div class="container">
+
+<!-- ======== 收益概述指标卡 ======== -->
+<div class="metrics">
+  <div class="metric">
+    <div class="label">策略收益</div>
+    <div class="value pos">47.16%</div>
+  </div>
+  <div class="metric">
+    <div class="label">策略年化收益</div>
+    <div class="value pos">20.00%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额收益</div>
+    <div class="value pos">12.30%</div>
+  </div>
+  <div class="metric">
+    <div class="label">基准收益</div>
+    <div class="value pos">34.87%</div>
+  </div>
+  <div class="metric">
+    <div class="label">阿尔法</div>
+    <div class="value">0.142</div>
+  </div>
+  <div class="metric">
+    <div class="label">贝塔</div>
+    <div class="value">0.197</div>
+  </div>
+  <div class="metric">
+    <div class="label">夏普比率</div>
+    <div class="value">1.484</div>
+  </div>
+  <div class="metric">
+    <div class="label">索提诺比率</div>
+    <div class="value">1.990</div>
+  </div>
+  <div class="metric">
+    <div class="label">胜率</div>
+    <div class="value">55.0%</div>
+  </div>
+  <div class="metric">
+    <div class="label">盈亏比</div>
+    <div class="value">1.822</div>
+  </div>
+  <div class="metric">
+    <div class="label">最大回撤</div>
+    <div class="value neg">7.42%</div>
+  </div>
+  <div class="metric">
+    <div class="label">信息比率</div>
+    <div class="value">0.173</div>
+  </div>
+</div>
+
+<!-- 第二行指标 -->
+<div class="metrics">
+  <div class="metric">
+    <div class="label">日均超额收益</div>
+    <div class="value">0.0230%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额最大回撤</div>
+    <div class="value">32.39%</div>
+  </div>
+  <div class="metric">
+    <div class="label">超额夏普比率</div>
+    <div class="value">0.276</div>
+  </div>
+  <div class="metric">
+    <div class="label">日胜率</div>
+    <div class="value">25.8%</div>
+  </div>
+  <div class="metric">
+    <div class="label">盈利 / 亏损次数</div>
+    <div class="value">93 / 76</div>
+  </div>
+  <div class="metric">
+    <div class="label">策略 / 基准波动率</div>
+    <div class="value">0.114 / 0.181</div>
+  </div>
+</div>
+
+<!-- ======== 收益走势图 ======== -->
+<div class="chart-box">
+  <h2>收益走势（策略 vs 沪深300 vs 超额收益）</h2>
+  <div id="equityChart" style="height:420px;"></div>
+</div>
+
+<!-- ======== Tab区：交易详情 / 每日持仓 ======== -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('trades')">交易详情</button>
+  <button class="tab" onclick="switchTab('positions')">每日持仓&收益</button>
+</div>
+
+<div id="tab-trades" class="tab-content active table-box">
+  <h2>交易详情</h2>
+  <table>
+    <thead><tr>
+      <th>日期</th><th>委托时间</th><th>标的</th><th>交易类型</th>
+      <th>下单类型</th><th>成交数量</th><th>成交价</th><th>成交额</th>
+      <th>手续费</th><th>平仓盈亏</th>
+    </tr></thead>
+    <tbody><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>2700</td>
+            <td>3.62</td><td>9783.77</td>
+            <td>2.94</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>12.36</td><td>9889.88</td>
+            <td>2.97</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>22.81</td><td>9125.12</td>
+            <td>2.74</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>19.75</td><td>9874.86</td>
+            <td>2.96</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>8.27</td><td>9921.91</td>
+            <td>2.98</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>18.02</td><td>9009.0</td>
+            <td>2.7</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>35.72</td><td>7143.14</td>
+            <td>2.14</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>12.29</td><td>9833.82</td>
+            <td>2.95</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>13.31</td><td>9319.31</td>
+            <td>2.8</td><td></td>
+        </tr><tr>
+            <td>2024-11-11</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>16.31</td><td>9783.77</td>
+            <td>2.94</td><td></td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-2700</td>
+            <td>3.85</td><td>-10384.61</td>
+            <td>3.12</td><td>597.72</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>12.69</td><td>-10149.84</td>
+            <td>3.04</td><td>256.92</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>22.51</td><td>-9002.99</td>
+            <td>2.7</td><td>-124.83</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>18.68</td><td>-9340.65</td>
+            <td>2.8</td><td>-537.02</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>8.06</td><td>-9674.32</td>
+            <td>2.9</td><td>-250.5</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>17.39</td><td>-8696.3</td>
+            <td>2.61</td><td>-315.31</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>34.7</td><td>-6939.05</td>
+            <td>2.08</td><td>-206.16</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>11.89</td><td>-9510.48</td>
+            <td>2.85</td><td>-326.2</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>12.57</td><td>-8797.19</td>
+            <td>2.64</td><td>-524.76</td>
+        </tr><tr>
+            <td>2024-11-18</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>15.76</td><td>-9458.53</td>
+            <td>2.84</td><td>-328.08</td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>2100</td>
+            <td>4.64</td><td>9753.74</td>
+            <td>2.93</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>22.37</td><td>8948.94</td>
+            <td>2.68</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>15.52</td><td>9309.3</td>
+            <td>2.79</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>17.65</td><td>8823.81</td>
+            <td>2.65</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>16.7</td><td>8348.34</td>
+            <td>2.5</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>8.08</td><td>9693.68</td>
+            <td>2.91</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>32.89</td><td>6578.57</td>
+            <td>1.97</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>11.12</td><td>8896.89</td>
+            <td>2.67</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>12.35</td><td>8646.64</td>
+            <td>2.59</td><td></td>
+        </tr><tr>
+            <td>2024-11-25</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>39.04</td><td>7807.8</td>
+            <td>2.34</td><td></td>
+        </tr><tr>
+            <td>2024-11-28</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>39.96</td><td>-7992.0</td>
+            <td>2.4</td><td>181.8</td>
+        </tr><tr>
+            <td>2024-12-02</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>40.65</td><td>8130.12</td>
+            <td>2.44</td><td></td>
+        </tr><tr>
+            <td>2024-12-05</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>15.64</td><td>-9386.6</td>
+            <td>2.82</td><td>74.49</td>
+        </tr><tr>
+            <td>2024-12-06</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>44.81</td><td>-8961.03</td>
+            <td>2.69</td><td>828.22</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-2100</td>
+            <td>6.13</td><td>-12881.11</td>
+            <td>3.86</td><td>3123.5</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>25.37</td><td>-10149.84</td>
+            <td>3.04</td><td>1197.86</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>17.65</td><td>-8826.17</td>
+            <td>2.65</td><td>-0.3</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>17.75</td><td>-8876.11</td>
+            <td>2.66</td><td>525.11</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>8.83</td><td>-10597.39</td>
+            <td>3.18</td><td>900.53</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>34.21</td><td>-6841.15</td>
+            <td>2.05</td><td>260.53</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>11.78</td><td>-9422.57</td>
+            <td>2.83</td><td>522.85</td>
+        </tr><tr>
+            <td>2024-12-09</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>13.6</td><td>-9517.47</td>
+            <td>2.86</td><td>867.98</td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1700</td>
+            <td>6.16</td><td>10465.45</td>
+            <td>3.14</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>15.33</td><td>9195.19</td>
+            <td>2.76</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>25.89</td><td>10354.34</td>
+            <td>3.11</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>18.09</td><td>9044.03</td>
+            <td>2.71</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>19.47</td><td>9734.72</td>
+            <td>2.92</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>8.67</td><td>10402.39</td>
+            <td>3.12</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>34.83</td><td>10450.44</td>
+            <td>3.14</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>12.22</td><td>9777.77</td>
+            <td>2.93</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.13</td><td>10587.58</td>
+            <td>3.18</td><td></td>
+        </tr><tr>
+            <td>2024-12-16</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>15.62</td><td>9369.36</td>
+            <td>2.81</td><td></td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1700</td>
+            <td>6.24</td><td>-10614.38</td>
+            <td>3.18</td><td>145.74</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>14.14</td><td>-8481.51</td>
+            <td>2.54</td><td>-716.22</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>25.25</td><td>-10101.89</td>
+            <td>3.03</td><td>-255.49</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>17.89</td><td>-8946.05</td>
+            <td>2.68</td><td>-100.67</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>17.98</td><td>-8991.0</td>
+            <td>2.7</td><td>-746.42</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>8.4</td><td>-10081.91</td>
+            <td>3.02</td><td>-323.51</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>34.69</td><td>-10405.58</td>
+            <td>3.12</td><td>-47.98</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>11.88</td><td>-9502.49</td>
+            <td>2.85</td><td>-278.13</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>14.78</td><td>-10342.65</td>
+            <td>3.1</td><td>-248.03</td>
+        </tr><tr>
+            <td>2024-12-23</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>15.22</td><td>-9134.86</td>
+            <td>2.74</td><td>-237.24</td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1900</td>
+            <td>5.42</td><td>10289.28</td>
+            <td>3.09</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>15.03</td><td>9015.01</td>
+            <td>2.7</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>17.69</td><td>8843.84</td>
+            <td>2.65</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>15.9</td><td>9537.53</td>
+            <td>2.86</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>29.53</td><td>8858.85</td>
+            <td>2.66</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>8.56</td><td>10270.26</td>
+            <td>3.08</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>900</td>
+            <td>10.63</td><td>9567.56</td>
+            <td>2.87</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>35.42</td><td>7083.08</td>
+            <td>2.12</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>13.56</td><td>9494.48</td>
+            <td>2.85</td><td></td>
+        </tr><tr>
+            <td>2025-02-10</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>14.77</td><td>10342.33</td>
+            <td>3.1</td><td></td>
+        </tr><tr>
+            <td>2025-02-21</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>32.9</td><td>-9869.12</td>
+            <td>2.96</td><td>1007.31</td>
+        </tr><tr>
+            <td>2025-02-24</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>34.01</td><td>10204.19</td>
+            <td>3.06</td><td></td>
+        </tr><tr>
+            <td>2025-03-05</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>15.92</td><td>-9554.44</td>
+            <td>2.87</td><td>536.56</td>
+        </tr><tr>
+            <td>2025-03-06</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>35.99</td><td>-10798.19</td>
+            <td>3.24</td><td>590.76</td>
+        </tr><tr>
+            <td>2025-03-10</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>15.93</td><td>-11153.83</td>
+            <td>3.35</td><td>808.16</td>
+        </tr><tr>
+            <td>2025-03-10</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>16.38</td><td>9825.82</td>
+            <td>2.95</td><td></td>
+        </tr><tr>
+            <td>2025-03-10</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>37.22</td><td>7443.44</td>
+            <td>2.23</td><td></td>
+        </tr><tr>
+            <td>2025-03-10</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>47.1</td><td>9419.41</td>
+            <td>2.83</td><td></td>
+        </tr><tr>
+            <td>2025-03-17</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.81</td><td>-11769.22</td>
+            <td>3.53</td><td>2271.2</td>
+        </tr><tr>
+            <td>2025-03-17</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.97</td><td>11176.16</td>
+            <td>3.35</td><td></td>
+        </tr><tr>
+            <td>2025-03-21</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>39.62</td><td>-7924.07</td>
+            <td>2.38</td><td>478.25</td>
+        </tr><tr>
+            <td>2025-03-24</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>25.85</td><td>-15512.47</td>
+            <td>4.65</td><td>5682.0</td>
+        </tr><tr>
+            <td>2025-03-24</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>42.91</td><td>-8581.41</td>
+            <td>2.57</td><td>-840.57</td>
+        </tr><tr>
+            <td>2025-03-24</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>37.35</td><td>11204.19</td>
+            <td>3.36</td><td></td>
+        </tr><tr>
+            <td>2025-03-24</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>14.63</td><td>11707.7</td>
+            <td>3.51</td><td></td>
+        </tr><tr>
+            <td>2025-03-24</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.48</td><td>10832.82</td>
+            <td>3.25</td><td></td>
+        </tr><tr>
+            <td>2025-03-27</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>41.45</td><td>-12434.55</td>
+            <td>3.73</td><td>1226.63</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1900</td>
+            <td>6.24</td><td>-11863.12</td>
+            <td>3.56</td><td>1570.29</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>18.03</td><td>-9015.98</td>
+            <td>2.7</td><td>169.44</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>15.01</td><td>-9008.98</td>
+            <td>2.7</td><td>-531.25</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.14</td><td>-12167.82</td>
+            <td>3.65</td><td>1893.91</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-900</td>
+            <td>10.85</td><td>-9764.23</td>
+            <td>2.93</td><td>193.74</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>37.76</td><td>-7552.44</td>
+            <td>2.27</td><td>467.1</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>17.02</td><td>-11916.07</td>
+            <td>3.57</td><td>736.33</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>14.48</td><td>-11580.41</td>
+            <td>3.47</td><td>-130.76</td>
+        </tr><tr>
+            <td>2025-03-31</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>15.23</td><td>-10664.33</td>
+            <td>3.2</td><td>-171.7</td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1800</td>
+            <td>6.41</td><td>11531.52</td>
+            <td>3.46</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1100</td>
+            <td>10.21</td><td>11231.22</td>
+            <td>3.37</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>14.2</td><td>11363.35</td>
+            <td>3.41</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>14.45</td><td>11563.55</td>
+            <td>3.47</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002847.SZ</td><td>买</td>
+            <td>市价单</td><td>100</td>
+            <td>70.57</td><td>7057.05</td>
+            <td>2.12</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002555.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>14.17</td><td>11339.33</td>
+            <td>3.4</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002517.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.67</td><td>10965.95</td>
+            <td>3.29</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002595.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>51.34</td><td>10268.26</td>
+            <td>3.08</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002032.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>57.47</td><td>11493.48</td>
+            <td>3.45</td><td></td>
+        </tr><tr>
+            <td>2025-04-07</td><td>09:30:00</td>
+            <td>002028.SZ</td><td>买</td>
+            <td>市价单</td><td>100</td>
+            <td>72.69</td><td>7269.26</td>
+            <td>2.18</td><td></td>
+        </tr><tr>
+            <td>2025-04-09</td><td>09:30:00</td>
+            <td>002847.SZ</td><td>卖</td>
+            <td>市价单</td><td>-100</td>
+            <td>75.4</td><td>-7540.45</td>
+            <td>2.26</td><td>481.14</td>
+        </tr><tr>
+            <td>2025-04-11</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.73</td><td>-14185.8</td>
+            <td>4.26</td><td>2617.99</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002555.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>14.18</td><td>-11340.65</td>
+            <td>3.4</td><td>-2.08</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002517.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>15.73</td><td>-11013.98</td>
+            <td>3.3</td><td>44.72</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002595.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>56.63</td><td>-11326.66</td>
+            <td>3.4</td><td>1055.01</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002032.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>56.72</td><td>-11344.64</td>
+            <td>3.4</td><td>-152.24</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002028.SZ</td><td>卖</td>
+            <td>市价单</td><td>-100</td>
+            <td>74.61</td><td>-7460.53</td>
+            <td>2.24</td><td>189.03</td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.86</td><td>11099.09</td>
+            <td>3.33</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>18.02</td><td>10810.8</td>
+            <td>3.24</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>15.42</td><td>12332.32</td>
+            <td>3.7</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>31.15</td><td>9345.34</td>
+            <td>2.8</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>31.53</td><td>9459.45</td>
+            <td>2.84</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1100</td>
+            <td>10.52</td><td>11572.56</td>
+            <td>3.47</td><td></td>
+        </tr><tr>
+            <td>2025-04-14</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>36.97</td><td>11090.08</td>
+            <td>3.33</td><td></td>
+        </tr><tr>
+            <td>2025-04-16</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>19.98</td><td>-11988.0</td>
+            <td>3.6</td><td>1173.6</td>
+        </tr><tr>
+            <td>2025-04-21</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>19.38</td><td>11627.62</td>
+            <td>3.49</td><td></td>
+        </tr><tr>
+            <td>2025-04-24</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>21.05</td><td>-12629.36</td>
+            <td>3.79</td><td>997.95</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1800</td>
+            <td>8.62</td><td>-15518.47</td>
+            <td>4.66</td><td>3982.29</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1100</td>
+            <td>11.05</td><td>-12153.83</td>
+            <td>3.65</td><td>918.97</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>15.13</td><td>-12107.88</td>
+            <td>3.63</td><td>740.9</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>15.87</td><td>-11111.88</td>
+            <td>3.33</td><td>9.46</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>15.98</td><td>-12787.2</td>
+            <td>3.84</td><td>451.04</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>31.25</td><td>-9374.62</td>
+            <td>2.81</td><td>26.47</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>31.78</td><td>-9533.46</td>
+            <td>2.86</td><td>71.15</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1100</td>
+            <td>9.94</td><td>-10934.05</td>
+            <td>3.28</td><td>-641.79</td>
+        </tr><tr>
+            <td>2025-04-28</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>39.21</td><td>-11763.22</td>
+            <td>3.53</td><td>669.62</td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.8</td><td>11757.75</td>
+            <td>3.53</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1300</td>
+            <td>9.61</td><td>12492.48</td>
+            <td>3.75</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>17.06</td><td>11939.93</td>
+            <td>3.58</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>34.04</td><td>10213.2</td>
+            <td>3.06</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.2</td><td>9960.95</td>
+            <td>2.99</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.61</td><td>12732.72</td>
+            <td>3.82</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>25.04</td><td>12517.5</td>
+            <td>3.76</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.37</td><td>12444.43</td>
+            <td>3.73</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>42.91</td><td>12873.86</td>
+            <td>3.86</td><td></td>
+        </tr><tr>
+            <td>2025-05-12</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>15.62</td><td>12492.48</td>
+            <td>3.75</td><td></td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>15.48</td><td>-10839.15</td>
+            <td>3.25</td><td>-921.85</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1300</td>
+            <td>10.04</td><td>-13051.94</td>
+            <td>3.92</td><td>555.54</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.45</td><td>-11517.47</td>
+            <td>3.46</td><td>-425.91</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>32.46</td><td>-9737.25</td>
+            <td>2.92</td><td>-478.87</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>30.47</td><td>-9140.85</td>
+            <td>2.74</td><td>-822.84</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.4</td><td>-12479.51</td>
+            <td>3.74</td><td>-256.96</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>23.16</td><td>-11578.41</td>
+            <td>3.47</td><td>-942.57</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.29</td><td>-12347.64</td>
+            <td>3.7</td><td>-100.5</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>40.98</td><td>-12293.69</td>
+            <td>3.69</td><td>-583.86</td>
+        </tr><tr>
+            <td>2025-05-26</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>15.49</td><td>-12395.59</td>
+            <td>3.72</td><td>-100.61</td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>15.83</td><td>12660.65</td>
+            <td>3.8</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>31.12</td><td>12448.44</td>
+            <td>3.73</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.45</td><td>12540.53</td>
+            <td>3.76</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>22.18</td><td>11091.08</td>
+            <td>3.33</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>18.15</td><td>12703.69</td>
+            <td>3.81</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.01</td><td>12012.0</td>
+            <td>3.6</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.22</td><td>9966.96</td>
+            <td>2.99</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.02</td><td>12024.01</td>
+            <td>3.61</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>41.4</td><td>12420.41</td>
+            <td>3.73</td><td></td>
+        </tr><tr>
+            <td>2025-06-09</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>15.72</td><td>12572.56</td>
+            <td>3.77</td><td></td>
+        </tr><tr>
+            <td>2025-06-16</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.23</td><td>-12275.71</td>
+            <td>3.68</td><td>-268.5</td>
+        </tr><tr>
+            <td>2025-06-16</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>18.32</td><td>10990.98</td>
+            <td>3.3</td><td></td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>15.59</td><td>-12475.51</td>
+            <td>3.74</td><td>-188.88</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>28.65</td><td>-11460.53</td>
+            <td>3.44</td><td>-991.35</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>19.72</td><td>-9860.13</td>
+            <td>2.96</td><td>-1233.91</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.34</td><td>-11440.55</td>
+            <td>3.43</td><td>-1266.58</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>9.66</td><td>-11592.4</td>
+            <td>3.48</td><td>-423.08</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>33.97</td><td>-10189.8</td>
+            <td>3.06</td><td>219.79</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.11</td><td>-12131.86</td>
+            <td>3.64</td><td>104.2</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>38.79</td><td>-11637.35</td>
+            <td>3.49</td><td>-786.55</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.34</td><td>-13874.11</td>
+            <td>4.16</td><td>1297.39</td>
+        </tr><tr>
+            <td>2025-06-23</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>16.81</td><td>-10087.9</td>
+            <td>3.03</td><td>-906.1</td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>15.97</td><td>11176.16</td>
+            <td>3.35</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>31.09</td><td>9327.32</td>
+            <td>2.8</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.72</td><td>11701.69</td>
+            <td>3.51</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>21.12</td><td>10560.55</td>
+            <td>3.17</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>9.84</td><td>11807.8</td>
+            <td>3.54</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.26</td><td>9978.97</td>
+            <td>2.99</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.16</td><td>12192.18</td>
+            <td>3.66</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>43.34</td><td>8668.66</td>
+            <td>2.6</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.82</td><td>11771.76</td>
+            <td>3.53</td><td></td>
+        </tr><tr>
+            <td>2025-06-30</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.77</td><td>11736.72</td>
+            <td>3.52</td><td></td>
+        </tr><tr>
+            <td>2025-07-02</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>36.96</td><td>-11088.9</td>
+            <td>3.33</td><td>1758.26</td>
+        </tr><tr>
+            <td>2025-07-07</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.45</td><td>10036.03</td>
+            <td>3.01</td><td></td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.04</td><td>-11230.76</td>
+            <td>3.37</td><td>51.22</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>18.21</td><td>-12748.24</td>
+            <td>3.82</td><td>1042.72</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>22.48</td><td>-11238.75</td>
+            <td>3.37</td><td>674.83</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.09</td><td>-12107.88</td>
+            <td>3.63</td><td>296.45</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>35.46</td><td>-10639.35</td>
+            <td>3.19</td><td>657.19</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.86</td><td>-13030.96</td>
+            <td>3.91</td><td>834.87</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>48.3</td><td>-9660.33</td>
+            <td>2.9</td><td>988.77</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.88</td><td>-11818.17</td>
+            <td>3.55</td><td>42.86</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.31</td><td>-11419.57</td>
+            <td>3.43</td><td>-320.58</td>
+        </tr><tr>
+            <td>2025-07-14</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>33.42</td><td>-10024.97</td>
+            <td>3.01</td><td>-14.07</td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.05</td><td>12836.82</td>
+            <td>3.85</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.91</td><td>10174.16</td>
+            <td>3.05</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>18.08</td><td>12654.64</td>
+            <td>3.8</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1100</td>
+            <td>11.41</td><td>12552.54</td>
+            <td>3.77</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>9.98</td><td>11975.96</td>
+            <td>3.59</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.65</td><td>10096.09</td>
+            <td>3.03</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>25.65</td><td>12822.81</td>
+            <td>3.85</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.22</td><td>12264.25</td>
+            <td>3.68</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.62</td><td>11631.62</td>
+            <td>3.49</td><td></td>
+        </tr><tr>
+            <td>2025-07-21</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.95</td><td>11862.85</td>
+            <td>3.56</td><td></td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>16.54</td><td>-13234.75</td>
+            <td>3.97</td><td>393.96</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>33.87</td><td>-10159.83</td>
+            <td>3.05</td><td>-17.38</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>18.22</td><td>-12755.23</td>
+            <td>3.83</td><td>96.76</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1100</td>
+            <td>11.53</td><td>-12681.31</td>
+            <td>3.8</td><td>124.96</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.37</td><td>-12443.54</td>
+            <td>3.73</td><td>463.85</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>34.96</td><td>-10486.5</td>
+            <td>3.15</td><td>387.27</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>24.88</td><td>-12437.55</td>
+            <td>3.73</td><td>-388.99</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.49</td><td>-12587.4</td>
+            <td>3.78</td><td>319.37</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.84</td><td>-11790.2</td>
+            <td>3.54</td><td>155.04</td>
+        </tr><tr>
+            <td>2025-07-28</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>17.32</td><td>-12125.86</td>
+            <td>3.64</td><td>259.37</td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.23</td><td>12980.97</td>
+            <td>3.89</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.22</td><td>12264.25</td>
+            <td>3.68</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.13</td><td>9939.93</td>
+            <td>2.98</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>17.58</td><td>12304.29</td>
+            <td>3.69</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1300</td>
+            <td>10.04</td><td>13052.04</td>
+            <td>3.92</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>33.83</td><td>10150.14</td>
+            <td>3.05</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>23.69</td><td>11846.83</td>
+            <td>3.55</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>10.19</td><td>12228.22</td>
+            <td>3.67</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.24</td><td>12988.98</td>
+            <td>3.9</td><td></td>
+        </tr><tr>
+            <td>2025-08-04</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>16.98</td><td>11883.87</td>
+            <td>3.57</td><td></td>
+        </tr><tr>
+            <td>2025-08-11</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>9.9</td><td>-11880.11</td>
+            <td>3.56</td><td>-387.71</td>
+        </tr><tr>
+            <td>2025-08-11</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>18.25</td><td>12773.76</td>
+            <td>3.83</td><td></td>
+        </tr><tr>
+            <td>2025-08-13</td><td>09:30:00</td>
+            <td>002270.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>20.16</td><td>-14111.87</td>
+            <td>4.23</td><td>1333.88</td>
+        </tr><tr>
+            <td>2025-08-18</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>50.05</td><td>10010.0</td>
+            <td>3.0</td><td></td>
+        </tr><tr>
+            <td>2025-08-21</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>35.44</td><td>-17722.26</td>
+            <td>5.32</td><td>5870.11</td>
+        </tr><tr>
+            <td>2025-08-25</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>53.33</td><td>-10665.32</td>
+            <td>3.2</td><td>652.12</td>
+        </tr><tr>
+            <td>2025-08-25</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>34.53</td><td>13813.8</td>
+            <td>4.14</td><td></td>
+        </tr><tr>
+            <td>2025-08-25</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>21.02</td><td>14714.7</td>
+            <td>4.41</td><td></td>
+        </tr><tr>
+            <td>2025-08-27</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>19.98</td><td>-13986.0</td>
+            <td>4.2</td><td>2097.93</td>
+        </tr><tr>
+            <td>2025-09-01</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>52.55</td><td>10510.5</td>
+            <td>3.15</td><td></td>
+        </tr><tr>
+            <td>2025-09-11</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>16.99</td><td>-11895.09</td>
+            <td>3.57</td><td>-2823.18</td>
+        </tr><tr>
+            <td>2025-09-15</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>900</td>
+            <td>14.61</td><td>13153.14</td>
+            <td>3.95</td><td></td>
+        </tr><tr>
+            <td>2025-09-22</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-900</td>
+            <td>15.76</td><td>-14187.8</td>
+            <td>4.26</td><td>1030.4</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.02</td><td>-13618.37</td>
+            <td>4.09</td><td>633.31</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>36.14</td><td>-10843.15</td>
+            <td>3.25</td><td>899.96</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>17.13</td><td>-11992.99</td>
+            <td>3.6</td><td>-314.89</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1300</td>
+            <td>10.52</td><td>-13675.31</td>
+            <td>4.1</td><td>619.17</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>47.38</td><td>-14214.77</td>
+            <td>4.26</td><td>4060.37</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>10.56</td><td>-12671.32</td>
+            <td>3.8</td><td>439.3</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>16.9</td><td>-13522.46</td>
+            <td>4.06</td><td>529.43</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>29.49</td><td>-11796.19</td>
+            <td>3.54</td><td>-2021.15</td>
+        </tr><tr>
+            <td>2025-09-29</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>46.25</td><td>-9250.74</td>
+            <td>2.78</td><td>-1262.54</td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.77</td><td>13413.4</td>
+            <td>4.02</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.62</td><td>13293.28</td>
+            <td>3.99</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>34.08</td><td>13633.62</td>
+            <td>4.09</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>11.02</td><td>13225.21</td>
+            <td>3.97</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>27.48</td><td>13738.72</td>
+            <td>4.12</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1300</td>
+            <td>10.86</td><td>14119.1</td>
+            <td>4.24</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>45.09</td><td>13525.51</td>
+            <td>4.06</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>16.09</td><td>12868.86</td>
+            <td>3.86</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>46.05</td><td>13813.8</td>
+            <td>4.14</td><td></td>
+        </tr><tr>
+            <td>2025-10-13</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>17.81</td><td>14246.23</td>
+            <td>4.27</td><td></td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>16.94</td><td>-13554.43</td>
+            <td>4.07</td><td>136.97</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.14</td><td>-13714.27</td>
+            <td>4.11</td><td>416.88</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>32.72</td><td>-13086.9</td>
+            <td>3.93</td><td>-550.65</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>12.04</td><td>-14445.54</td>
+            <td>4.33</td><td>1215.99</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>27.75</td><td>-13876.11</td>
+            <td>4.16</td><td>133.22</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1300</td>
+            <td>10.59</td><td>-13766.22</td>
+            <td>4.13</td><td>-357.01</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>42.76</td><td>-12827.16</td>
+            <td>3.85</td><td>-702.2</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>15.89</td><td>-12715.27</td>
+            <td>3.81</td><td>-157.4</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>43.68</td><td>-13102.88</td>
+            <td>3.93</td><td>-714.85</td>
+        </tr><tr>
+            <td>2025-10-20</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.81</td><td>-14249.74</td>
+            <td>4.27</td><td>-0.77</td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>17.44</td><td>13949.94</td>
+            <td>4.18</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>35.87</td><td>10759.75</td>
+            <td>3.23</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>19.59</td><td>13712.7</td>
+            <td>4.11</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>11.18</td><td>13417.4</td>
+            <td>4.03</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>1100</td>
+            <td>12.58</td><td>13840.83</td>
+            <td>4.15</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>30.14</td><td>12056.04</td>
+            <td>3.62</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>900</td>
+            <td>14.27</td><td>12846.83</td>
+            <td>3.85</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>49.27</td><td>9853.84</td>
+            <td>2.96</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>17.48</td><td>13981.97</td>
+            <td>4.19</td><td></td>
+        </tr><tr>
+            <td>2025-11-03</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>48.17</td><td>9633.62</td>
+            <td>2.89</td><td></td>
+        </tr><tr>
+            <td>2025-11-07</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>12.99</td><td>-15584.4</td>
+            <td>4.68</td><td>2162.32</td>
+        </tr><tr>
+            <td>2025-11-10</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1000</td>
+            <td>13.49</td><td>13493.48</td>
+            <td>4.05</td><td></td>
+        </tr><tr>
+            <td>2025-11-20</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>23.61</td><td>-16524.46</td>
+            <td>4.96</td><td>2806.8</td>
+        </tr><tr>
+            <td>2025-11-24</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>600</td>
+            <td>20.99</td><td>12594.58</td>
+            <td>3.78</td><td></td>
+        </tr><tr>
+            <td>2025-12-25</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>52.5</td><td>-10499.49</td>
+            <td>3.15</td><td>642.5</td>
+        </tr><tr>
+            <td>2025-12-29</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>53.81</td><td>10762.75</td>
+            <td>3.23</td><td></td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.83</td><td>-14265.72</td>
+            <td>4.28</td><td>311.5</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>38.29</td><td>-11487.5</td>
+            <td>3.45</td><td>724.31</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1100</td>
+            <td>14.76</td><td>-16230.75</td>
+            <td>4.87</td><td>2385.06</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>30.47</td><td>-12187.8</td>
+            <td>3.66</td><td>128.1</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-900</td>
+            <td>12.79</td><td>-11508.48</td>
+            <td>3.45</td><td>-1341.81</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>19.13</td><td>-15304.68</td>
+            <td>4.59</td><td>1318.12</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>54.24</td><td>-10847.14</td>
+            <td>3.25</td><td>1210.26</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1000</td>
+            <td>13.35</td><td>-13346.64</td>
+            <td>4.0</td><td>-150.84</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-600</td>
+            <td>20.81</td><td>-12485.5</td>
+            <td>3.75</td><td>-112.83</td>
+        </tr><tr>
+            <td>2026-01-26</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>48.55</td><td>-9710.28</td>
+            <td>2.91</td><td>-1055.39</td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>17.97</td><td>14374.36</td>
+            <td>4.31</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>35.43</td><td>14170.16</td>
+            <td>4.25</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>18.74</td><td>14990.98</td>
+            <td>4.5</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>11.74</td><td>14090.08</td>
+            <td>4.23</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>27.6</td><td>13798.78</td>
+            <td>4.14</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>45.65</td><td>13693.68</td>
+            <td>4.11</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1100</td>
+            <td>13.67</td><td>15041.03</td>
+            <td>4.51</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>900</td>
+            <td>16.09</td><td>14477.46</td>
+            <td>4.34</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>18.12</td><td>14494.48</td>
+            <td>4.35</td><td></td>
+        </tr><tr>
+            <td>2026-02-02</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>200</td>
+            <td>51.64</td><td>10328.32</td>
+            <td>3.1</td><td></td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.97</td><td>-14377.61</td>
+            <td>4.31</td><td>-1.07</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>34.97</td><td>-13990.0</td>
+            <td>4.2</td><td>-184.36</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>19.41</td><td>-15528.46</td>
+            <td>4.66</td><td>532.82</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>11.53</td><td>-13834.15</td>
+            <td>4.15</td><td>-260.07</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>27.04</td><td>-13521.47</td>
+            <td>4.06</td><td>-281.38</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>45.2</td><td>-13561.42</td>
+            <td>4.07</td><td>-136.32</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1100</td>
+            <td>13.18</td><td>-14494.49</td>
+            <td>4.35</td><td>-550.88</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-900</td>
+            <td>17.05</td><td>-15347.64</td>
+            <td>4.6</td><td>865.57</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>19.45</td><td>-15560.42</td>
+            <td>4.67</td><td>1061.28</td>
+        </tr><tr>
+            <td>2026-02-09</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-200</td>
+            <td>48.09</td><td>-9618.37</td>
+            <td>2.89</td><td>-712.83</td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>18.18</td><td>14542.53</td>
+            <td>4.36</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>买</td>
+            <td>市价单</td><td>400</td>
+            <td>34.81</td><td>13925.91</td>
+            <td>4.18</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>18.52</td><td>14814.8</td>
+            <td>4.44</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>买</td>
+            <td>市价单</td><td>1200</td>
+            <td>12.33</td><td>14798.78</td>
+            <td>4.44</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>买</td>
+            <td>市价单</td><td>500</td>
+            <td>28.02</td><td>14008.99</td>
+            <td>4.2</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>48.56</td><td>14567.55</td>
+            <td>4.37</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>买</td>
+            <td>市价单</td><td>900</td>
+            <td>16.67</td><td>14999.98</td>
+            <td>4.5</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>买</td>
+            <td>市价单</td><td>300</td>
+            <td>45.04</td><td>13513.5</td>
+            <td>4.05</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>买</td>
+            <td>市价单</td><td>1000</td>
+            <td>14.98</td><td>14984.97</td>
+            <td>4.5</td><td></td>
+        </tr><tr>
+            <td>2026-03-02</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>买</td>
+            <td>市价单</td><td>800</td>
+            <td>18.75</td><td>14998.98</td>
+            <td>4.5</td><td></td>
+        </tr><tr>
+            <td>2026-03-09</td><td>09:30:00</td>
+            <td>002946.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>19.83</td><td>-15864.12</td>
+            <td>4.76</td><td>860.38</td>
+        </tr><tr>
+            <td>2026-03-09</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>买</td>
+            <td>市价单</td><td>700</td>
+            <td>18.78</td><td>13145.13</td>
+            <td>3.94</td><td></td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002884.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>18.25</td><td>-14601.38</td>
+            <td>4.38</td><td>54.48</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002801.SZ</td><td>卖</td>
+            <td>市价单</td><td>-400</td>
+            <td>35.26</td><td>-14105.88</td>
+            <td>4.23</td><td>175.74</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002612.SZ</td><td>卖</td>
+            <td>市价单</td><td>-800</td>
+            <td>17.37</td><td>-13898.09</td>
+            <td>4.17</td><td>-920.88</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002052.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1200</td>
+            <td>11.82</td><td>-14181.8</td>
+            <td>4.25</td><td>-621.23</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002553.SZ</td><td>卖</td>
+            <td>市价单</td><td>-500</td>
+            <td>25.12</td><td>-12562.42</td>
+            <td>3.77</td><td>-1450.34</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002947.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>48.32</td><td>-14496.49</td>
+            <td>4.35</td><td>-75.41</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002043.SZ</td><td>卖</td>
+            <td>市价单</td><td>-900</td>
+            <td>15.84</td><td>-14259.73</td>
+            <td>4.28</td><td>-744.54</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002315.SZ</td><td>卖</td>
+            <td>市价单</td><td>-300</td>
+            <td>41.64</td><td>-12491.5</td>
+            <td>3.75</td><td>-1025.75</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002170.SZ</td><td>卖</td>
+            <td>市价单</td><td>-1000</td>
+            <td>14.57</td><td>-14565.42</td>
+            <td>4.37</td><td>-423.92</td>
+        </tr><tr>
+            <td>2026-03-16</td><td>09:30:00</td>
+            <td>002690.SZ</td><td>卖</td>
+            <td>市价单</td><td>-700</td>
+            <td>18.76</td><td>-13132.85</td>
+            <td>3.94</td><td>-16.22</td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div id="tab-positions" class="tab-content table-box">
+  <h2>每日持仓&收益</h2>
+  <table>
+    <thead><tr>
+      <th>日期</th><th>标的</th><th>数量</th><th>收盘价/结算价</th>
+      <th>市值/价值</th><th>盈亏/逐笔浮盈</th>
+    </tr></thead>
+    <tbody><tr>
+                <td>2024-11-11</td><td>002052.SZ</td>
+                <td>2700股</td><td>3.93</td>
+                <td>10611.0</td>
+                <td class="pos">827.23</td>
+            </tr><tr>
+                <td>2024-11-12</td><td>002052.SZ</td>
+                <td>2700股</td><td>3.92</td>
+                <td>10584.0</td>
+                <td class="pos">800.23</td>
+            </tr><tr>
+                <td>2024-11-13</td><td>002052.SZ</td>
+                <td>2700股</td><td>3.81</td>
+                <td>10287.0</td>
+                <td class="pos">503.23</td>
+            </tr><tr>
+                <td>2024-11-14</td><td>002052.SZ</td>
+                <td>2700股</td><td>3.91</td>
+                <td>10557.0</td>
+                <td class="pos">773.23</td>
+            </tr><tr>
+                <td>2024-11-15</td><td>002052.SZ</td>
+                <td>2700股</td><td>3.81</td>
+                <td>10287.0</td>
+                <td class="pos">503.23</td>
+            </tr><tr>
+                <td>2024-11-25</td><td>002052.SZ</td>
+                <td>2100股</td><td>4.81</td>
+                <td>10101.0</td>
+                <td class="pos">347.26</td>
+            </tr><tr>
+                <td>2024-11-26</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.05</td>
+                <td>10605.0</td>
+                <td class="pos">851.26</td>
+            </tr><tr>
+                <td>2024-11-27</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.3</td>
+                <td>11130.0</td>
+                <td class="pos">1376.26</td>
+            </tr><tr>
+                <td>2024-11-28</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.57</td>
+                <td>11697.0</td>
+                <td class="pos">1943.26</td>
+            </tr><tr>
+                <td>2024-11-29</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.29</td>
+                <td>11109.0</td>
+                <td class="pos">1355.26</td>
+            </tr><tr>
+                <td>2024-12-02</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.55</td>
+                <td>11655.0</td>
+                <td class="pos">1901.26</td>
+            </tr><tr>
+                <td>2024-12-03</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.83</td>
+                <td>12243.0</td>
+                <td class="pos">2489.26</td>
+            </tr><tr>
+                <td>2024-12-04</td><td>002052.SZ</td>
+                <td>2100股</td><td>6.12</td>
+                <td>12852.0</td>
+                <td class="pos">3098.26</td>
+            </tr><tr>
+                <td>2024-12-05</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.81</td>
+                <td>12201.0</td>
+                <td class="pos">2447.26</td>
+            </tr><tr>
+                <td>2024-12-06</td><td>002052.SZ</td>
+                <td>2100股</td><td>5.89</td>
+                <td>12369.0</td>
+                <td class="pos">2615.26</td>
+            </tr><tr>
+                <td>2024-12-16</td><td>002052.SZ</td>
+                <td>1700股</td><td>5.84</td>
+                <td>9928.0</td>
+                <td class="neg">-537.45</td>
+            </tr><tr>
+                <td>2024-12-17</td><td>002052.SZ</td>
+                <td>1700股</td><td>5.55</td>
+                <td>9435.0</td>
+                <td class="neg">-1030.45</td>
+            </tr><tr>
+                <td>2024-12-18</td><td>002052.SZ</td>
+                <td>1700股</td><td>5.83</td>
+                <td>9911.0</td>
+                <td class="neg">-554.45</td>
+            </tr><tr>
+                <td>2024-12-19</td><td>002052.SZ</td>
+                <td>1700股</td><td>6.12</td>
+                <td>10404.0</td>
+                <td class="neg">-61.45</td>
+            </tr><tr>
+                <td>2024-12-20</td><td>002052.SZ</td>
+                <td>1700股</td><td>6.33</td>
+                <td>10761.0</td>
+                <td class="pos">295.55</td>
+            </tr><tr>
+                <td>2025-02-10</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.22</td>
+                <td>9918.0</td>
+                <td class="neg">-371.28</td>
+            </tr><tr>
+                <td>2025-02-11</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.96</td>
+                <td>9424.0</td>
+                <td class="neg">-865.28</td>
+            </tr><tr>
+                <td>2025-02-12</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.01</td>
+                <td>9519.0</td>
+                <td class="neg">-770.28</td>
+            </tr><tr>
+                <td>2025-02-13</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.76</td>
+                <td>9044.0</td>
+                <td class="neg">-1245.28</td>
+            </tr><tr>
+                <td>2025-02-14</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.0</td>
+                <td>9500.0</td>
+                <td class="neg">-789.28</td>
+            </tr><tr>
+                <td>2025-02-17</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.25</td>
+                <td>9975.0</td>
+                <td class="neg">-314.28</td>
+            </tr><tr>
+                <td>2025-02-18</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.35</td>
+                <td>10165.0</td>
+                <td class="neg">-124.28</td>
+            </tr><tr>
+                <td>2025-02-19</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.26</td>
+                <td>9994.0</td>
+                <td class="neg">-295.28</td>
+            </tr><tr>
+                <td>2025-02-20</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.01</td>
+                <td>9519.0</td>
+                <td class="neg">-770.28</td>
+            </tr><tr>
+                <td>2025-02-21</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.95</td>
+                <td>9405.0</td>
+                <td class="neg">-884.28</td>
+            </tr><tr>
+                <td>2025-02-24</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.76</td>
+                <td>9044.0</td>
+                <td class="neg">-1245.28</td>
+            </tr><tr>
+                <td>2025-02-25</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.52</td>
+                <td>8588.0</td>
+                <td class="neg">-1701.28</td>
+            </tr><tr>
+                <td>2025-02-26</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.29</td>
+                <td>8151.0</td>
+                <td class="neg">-2138.28</td>
+            </tr><tr>
+                <td>2025-02-27</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.12</td>
+                <td>7828.0</td>
+                <td class="neg">-2461.28</td>
+            </tr><tr>
+                <td>2025-02-28</td><td>002052.SZ</td>
+                <td>1900股</td><td>3.91</td>
+                <td>7429.0</td>
+                <td class="neg">-2860.28</td>
+            </tr><tr>
+                <td>2025-03-03</td><td>002052.SZ</td>
+                <td>1900股</td><td>3.71</td>
+                <td>7049.0</td>
+                <td class="neg">-3240.28</td>
+            </tr><tr>
+                <td>2025-03-04</td><td>002052.SZ</td>
+                <td>1900股</td><td>3.52</td>
+                <td>6688.0</td>
+                <td class="neg">-3601.28</td>
+            </tr><tr>
+                <td>2025-03-05</td><td>002052.SZ</td>
+                <td>1900股</td><td>3.7</td>
+                <td>7030.0</td>
+                <td class="neg">-3259.28</td>
+            </tr><tr>
+                <td>2025-03-06</td><td>002052.SZ</td>
+                <td>1900股</td><td>3.89</td>
+                <td>7391.0</td>
+                <td class="neg">-2898.28</td>
+            </tr><tr>
+                <td>2025-03-07</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.08</td>
+                <td>7752.0</td>
+                <td class="neg">-2537.28</td>
+            </tr><tr>
+                <td>2025-03-10</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.28</td>
+                <td>8132.0</td>
+                <td class="neg">-2157.28</td>
+            </tr><tr>
+                <td>2025-03-11</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.49</td>
+                <td>8531.0</td>
+                <td class="neg">-1758.28</td>
+            </tr><tr>
+                <td>2025-03-12</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.71</td>
+                <td>8949.0</td>
+                <td class="neg">-1340.28</td>
+            </tr><tr>
+                <td>2025-03-13</td><td>002052.SZ</td>
+                <td>1900股</td><td>4.95</td>
+                <td>9405.0</td>
+                <td class="neg">-884.28</td>
+            </tr><tr>
+                <td>2025-03-14</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.2</td>
+                <td>9880.0</td>
+                <td class="neg">-409.28</td>
+            </tr><tr>
+                <td>2025-03-17</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.46</td>
+                <td>10374.0</td>
+                <td class="pos">84.72</td>
+            </tr><tr>
+                <td>2025-03-18</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.73</td>
+                <td>10887.0</td>
+                <td class="pos">597.72</td>
+            </tr><tr>
+                <td>2025-03-19</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.02</td>
+                <td>11438.0</td>
+                <td class="pos">1148.72</td>
+            </tr><tr>
+                <td>2025-03-20</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.02</td>
+                <td>11438.0</td>
+                <td class="pos">1148.72</td>
+            </tr><tr>
+                <td>2025-03-21</td><td>002052.SZ</td>
+                <td>1900股</td><td>5.72</td>
+                <td>10868.0</td>
+                <td class="pos">578.72</td>
+            </tr><tr>
+                <td>2025-03-24</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.01</td>
+                <td>11419.0</td>
+                <td class="pos">1129.72</td>
+            </tr><tr>
+                <td>2025-03-25</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.31</td>
+                <td>11989.0</td>
+                <td class="pos">1699.72</td>
+            </tr><tr>
+                <td>2025-03-26</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.57</td>
+                <td>12483.0</td>
+                <td class="pos">2193.72</td>
+            </tr><tr>
+                <td>2025-03-27</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.24</td>
+                <td>11856.0</td>
+                <td class="pos">1566.72</td>
+            </tr><tr>
+                <td>2025-03-28</td><td>002052.SZ</td>
+                <td>1900股</td><td>6.45</td>
+                <td>12255.0</td>
+                <td class="pos">1965.72</td>
+            </tr><tr>
+                <td>2025-04-07</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.29</td>
+                <td>11322.0</td>
+                <td class="neg">-209.52</td>
+            </tr><tr>
+                <td>2025-04-08</td><td>002052.SZ</td>
+                <td>1800股</td><td>5.98</td>
+                <td>10764.0</td>
+                <td class="neg">-767.52</td>
+            </tr><tr>
+                <td>2025-04-09</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.15</td>
+                <td>11070.0</td>
+                <td class="neg">-461.52</td>
+            </tr><tr>
+                <td>2025-04-10</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.27</td>
+                <td>11286.0</td>
+                <td class="neg">-245.52</td>
+            </tr><tr>
+                <td>2025-04-11</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.22</td>
+                <td>11196.0</td>
+                <td class="neg">-335.52</td>
+            </tr><tr>
+                <td>2025-04-14</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.4</td>
+                <td>11520.0</td>
+                <td class="neg">-11.52</td>
+            </tr><tr>
+                <td>2025-04-15</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.72</td>
+                <td>12096.0</td>
+                <td class="pos">564.48</td>
+            </tr><tr>
+                <td>2025-04-16</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.41</td>
+                <td>11538.0</td>
+                <td class="pos">6.48</td>
+            </tr><tr>
+                <td>2025-04-17</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.13</td>
+                <td>11034.0</td>
+                <td class="neg">-497.52</td>
+            </tr><tr>
+                <td>2025-04-18</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.44</td>
+                <td>11592.0</td>
+                <td class="pos">60.48</td>
+            </tr><tr>
+                <td>2025-04-21</td><td>002052.SZ</td>
+                <td>1800股</td><td>6.76</td>
+                <td>12168.0</td>
+                <td class="pos">636.48</td>
+            </tr><tr>
+                <td>2025-04-22</td><td>002052.SZ</td>
+                <td>1800股</td><td>7.1</td>
+                <td>12780.0</td>
+                <td class="pos">1248.48</td>
+            </tr><tr>
+                <td>2025-04-23</td><td>002052.SZ</td>
+                <td>1800股</td><td>7.46</td>
+                <td>13428.0</td>
+                <td class="pos">1896.48</td>
+            </tr><tr>
+                <td>2025-04-24</td><td>002052.SZ</td>
+                <td>1800股</td><td>7.83</td>
+                <td>14094.0</td>
+                <td class="pos">2562.48</td>
+            </tr><tr>
+                <td>2025-04-25</td><td>002052.SZ</td>
+                <td>1800股</td><td>8.22</td>
+                <td>14796.0</td>
+                <td class="pos">3264.48</td>
+            </tr><tr>
+                <td>2025-05-12</td><td>002884.SZ</td>
+                <td>700股</td><td>16.74</td>
+                <td>11718.0</td>
+                <td class="neg">-39.75</td>
+            </tr><tr>
+                <td>2025-05-13</td><td>002884.SZ</td>
+                <td>700股</td><td>16.87</td>
+                <td>11809.0</td>
+                <td class="pos">51.25</td>
+            </tr><tr>
+                <td>2025-05-14</td><td>002884.SZ</td>
+                <td>700股</td><td>16.83</td>
+                <td>11781.0</td>
+                <td class="pos">23.25</td>
+            </tr><tr>
+                <td>2025-05-15</td><td>002884.SZ</td>
+                <td>700股</td><td>16.8</td>
+                <td>11760.0</td>
+                <td class="pos">2.25</td>
+            </tr><tr>
+                <td>2025-05-16</td><td>002884.SZ</td>
+                <td>700股</td><td>16.91</td>
+                <td>11837.0</td>
+                <td class="pos">79.25</td>
+            </tr><tr>
+                <td>2025-05-19</td><td>002884.SZ</td>
+                <td>700股</td><td>15.65</td>
+                <td>10955.0</td>
+                <td class="neg">-802.75</td>
+            </tr><tr>
+                <td>2025-05-20</td><td>002884.SZ</td>
+                <td>700股</td><td>15.82</td>
+                <td>11074.0</td>
+                <td class="neg">-683.75</td>
+            </tr><tr>
+                <td>2025-05-21</td><td>002884.SZ</td>
+                <td>700股</td><td>15.76</td>
+                <td>11032.0</td>
+                <td class="neg">-725.75</td>
+            </tr><tr>
+                <td>2025-05-22</td><td>002884.SZ</td>
+                <td>700股</td><td>15.65</td>
+                <td>10955.0</td>
+                <td class="neg">-802.75</td>
+            </tr><tr>
+                <td>2025-05-23</td><td>002884.SZ</td>
+                <td>700股</td><td>15.52</td>
+                <td>10864.0</td>
+                <td class="neg">-893.75</td>
+            </tr><tr>
+                <td>2025-06-09</td><td>002884.SZ</td>
+                <td>800股</td><td>15.91</td>
+                <td>12728.0</td>
+                <td class="pos">67.35</td>
+            </tr><tr>
+                <td>2025-06-10</td><td>002884.SZ</td>
+                <td>800股</td><td>15.83</td>
+                <td>12664.0</td>
+                <td class="pos">3.35</td>
+            </tr><tr>
+                <td>2025-06-11</td><td>002884.SZ</td>
+                <td>800股</td><td>16.0</td>
+                <td>12800.0</td>
+                <td class="pos">139.35</td>
+            </tr><tr>
+                <td>2025-06-12</td><td>002884.SZ</td>
+                <td>800股</td><td>16.06</td>
+                <td>12848.0</td>
+                <td class="pos">187.35</td>
+            </tr><tr>
+                <td>2025-06-13</td><td>002884.SZ</td>
+                <td>800股</td><td>15.83</td>
+                <td>12664.0</td>
+                <td class="pos">3.35</td>
+            </tr><tr>
+                <td>2025-06-16</td><td>002884.SZ</td>
+                <td>800股</td><td>15.92</td>
+                <td>12736.0</td>
+                <td class="pos">75.35</td>
+            </tr><tr>
+                <td>2025-06-17</td><td>002884.SZ</td>
+                <td>800股</td><td>15.9</td>
+                <td>12720.0</td>
+                <td class="pos">59.35</td>
+            </tr><tr>
+                <td>2025-06-18</td><td>002884.SZ</td>
+                <td>800股</td><td>15.8</td>
+                <td>12640.0</td>
+                <td class="neg">-20.65</td>
+            </tr><tr>
+                <td>2025-06-19</td><td>002884.SZ</td>
+                <td>800股</td><td>15.63</td>
+                <td>12504.0</td>
+                <td class="neg">-156.65</td>
+            </tr><tr>
+                <td>2025-06-20</td><td>002884.SZ</td>
+                <td>800股</td><td>15.72</td>
+                <td>12576.0</td>
+                <td class="neg">-84.65</td>
+            </tr><tr>
+                <td>2025-06-30</td><td>002884.SZ</td>
+                <td>700股</td><td>15.94</td>
+                <td>11158.0</td>
+                <td class="neg">-18.16</td>
+            </tr><tr>
+                <td>2025-07-01</td><td>002884.SZ</td>
+                <td>700股</td><td>15.94</td>
+                <td>11158.0</td>
+                <td class="neg">-18.16</td>
+            </tr><tr>
+                <td>2025-07-02</td><td>002884.SZ</td>
+                <td>700股</td><td>15.94</td>
+                <td>11158.0</td>
+                <td class="neg">-18.16</td>
+            </tr><tr>
+                <td>2025-07-03</td><td>002884.SZ</td>
+                <td>700股</td><td>15.95</td>
+                <td>11165.0</td>
+                <td class="neg">-11.16</td>
+            </tr><tr>
+                <td>2025-07-04</td><td>002884.SZ</td>
+                <td>700股</td><td>15.92</td>
+                <td>11144.0</td>
+                <td class="neg">-32.16</td>
+            </tr><tr>
+                <td>2025-07-07</td><td>002884.SZ</td>
+                <td>700股</td><td>15.91</td>
+                <td>11137.0</td>
+                <td class="neg">-39.16</td>
+            </tr><tr>
+                <td>2025-07-08</td><td>002884.SZ</td>
+                <td>700股</td><td>15.97</td>
+                <td>11179.0</td>
+                <td class="pos">2.84</td>
+            </tr><tr>
+                <td>2025-07-09</td><td>002884.SZ</td>
+                <td>700股</td><td>15.94</td>
+                <td>11158.0</td>
+                <td class="neg">-18.16</td>
+            </tr><tr>
+                <td>2025-07-10</td><td>002884.SZ</td>
+                <td>700股</td><td>15.98</td>
+                <td>11186.0</td>
+                <td class="pos">9.84</td>
+            </tr><tr>
+                <td>2025-07-11</td><td>002884.SZ</td>
+                <td>700股</td><td>16.0</td>
+                <td>11200.0</td>
+                <td class="pos">23.84</td>
+            </tr><tr>
+                <td>2025-07-21</td><td>002884.SZ</td>
+                <td>800股</td><td>16.22</td>
+                <td>12976.0</td>
+                <td class="pos">139.18</td>
+            </tr><tr>
+                <td>2025-07-22</td><td>002884.SZ</td>
+                <td>800股</td><td>16.45</td>
+                <td>13160.0</td>
+                <td class="pos">323.18</td>
+            </tr><tr>
+                <td>2025-07-23</td><td>002884.SZ</td>
+                <td>800股</td><td>16.3</td>
+                <td>13040.0</td>
+                <td class="pos">203.18</td>
+            </tr><tr>
+                <td>2025-07-24</td><td>002884.SZ</td>
+                <td>800股</td><td>16.42</td>
+                <td>13136.0</td>
+                <td class="pos">299.18</td>
+            </tr><tr>
+                <td>2025-07-25</td><td>002884.SZ</td>
+                <td>800股</td><td>16.57</td>
+                <td>13256.0</td>
+                <td class="pos">419.18</td>
+            </tr><tr>
+                <td>2025-08-04</td><td>002884.SZ</td>
+                <td>800股</td><td>16.41</td>
+                <td>13128.0</td>
+                <td class="pos">147.03</td>
+            </tr><tr>
+                <td>2025-08-05</td><td>002884.SZ</td>
+                <td>800股</td><td>16.46</td>
+                <td>13168.0</td>
+                <td class="pos">187.03</td>
+            </tr><tr>
+                <td>2025-08-06</td><td>002884.SZ</td>
+                <td>800股</td><td>16.52</td>
+                <td>13216.0</td>
+                <td class="pos">235.03</td>
+            </tr><tr>
+                <td>2025-08-07</td><td>002884.SZ</td>
+                <td>800股</td><td>16.52</td>
+                <td>13216.0</td>
+                <td class="pos">235.03</td>
+            </tr><tr>
+                <td>2025-08-08</td><td>002884.SZ</td>
+                <td>800股</td><td>16.7</td>
+                <td>13360.0</td>
+                <td class="pos">379.03</td>
+            </tr><tr>
+                <td>2025-08-11</td><td>002884.SZ</td>
+                <td>800股</td><td>16.77</td>
+                <td>13416.0</td>
+                <td class="pos">435.03</td>
+            </tr><tr>
+                <td>2025-08-12</td><td>002884.SZ</td>
+                <td>800股</td><td>17.22</td>
+                <td>13776.0</td>
+                <td class="pos">795.03</td>
+            </tr><tr>
+                <td>2025-08-13</td><td>002884.SZ</td>
+                <td>800股</td><td>17.69</td>
+                <td>14152.0</td>
+                <td class="pos">1171.03</td>
+            </tr><tr>
+                <td>2025-08-14</td><td>002884.SZ</td>
+                <td>800股</td><td>17.25</td>
+                <td>13800.0</td>
+                <td class="pos">819.03</td>
+            </tr><tr>
+                <td>2025-08-15</td><td>002884.SZ</td>
+                <td>800股</td><td>17.95</td>
+                <td>14360.0</td>
+                <td class="pos">1379.03</td>
+            </tr><tr>
+                <td>2025-08-18</td><td>002884.SZ</td>
+                <td>800股</td><td>18.39</td>
+                <td>14712.0</td>
+                <td class="pos">1731.03</td>
+            </tr><tr>
+                <td>2025-08-19</td><td>002884.SZ</td>
+                <td>800股</td><td>17.7</td>
+                <td>14160.0</td>
+                <td class="pos">1179.03</td>
+            </tr><tr>
+                <td>2025-08-20</td><td>002884.SZ</td>
+                <td>800股</td><td>17.71</td>
+                <td>14168.0</td>
+                <td class="pos">1187.03</td>
+            </tr><tr>
+                <td>2025-08-21</td><td>002884.SZ</td>
+                <td>800股</td><td>17.52</td>
+                <td>14016.0</td>
+                <td class="pos">1035.03</td>
+            </tr><tr>
+                <td>2025-08-22</td><td>002884.SZ</td>
+                <td>800股</td><td>17.37</td>
+                <td>13896.0</td>
+                <td class="pos">915.03</td>
+            </tr><tr>
+                <td>2025-08-25</td><td>002884.SZ</td>
+                <td>800股</td><td>17.45</td>
+                <td>13960.0</td>
+                <td class="pos">979.03</td>
+            </tr><tr>
+                <td>2025-08-26</td><td>002884.SZ</td>
+                <td>800股</td><td>17.69</td>
+                <td>14152.0</td>
+                <td class="pos">1171.03</td>
+            </tr><tr>
+                <td>2025-08-27</td><td>002884.SZ</td>
+                <td>800股</td><td>17.01</td>
+                <td>13608.0</td>
+                <td class="pos">627.03</td>
+            </tr><tr>
+                <td>2025-08-28</td><td>002884.SZ</td>
+                <td>800股</td><td>17.19</td>
+                <td>13752.0</td>
+                <td class="pos">771.03</td>
+            </tr><tr>
+                <td>2025-08-29</td><td>002884.SZ</td>
+                <td>800股</td><td>17.6</td>
+                <td>14080.0</td>
+                <td class="pos">1099.03</td>
+            </tr><tr>
+                <td>2025-09-01</td><td>002884.SZ</td>
+                <td>800股</td><td>17.11</td>
+                <td>13688.0</td>
+                <td class="pos">707.03</td>
+            </tr><tr>
+                <td>2025-09-02</td><td>002884.SZ</td>
+                <td>800股</td><td>16.93</td>
+                <td>13544.0</td>
+                <td class="pos">563.03</td>
+            </tr><tr>
+                <td>2025-09-03</td><td>002884.SZ</td>
+                <td>800股</td><td>16.92</td>
+                <td>13536.0</td>
+                <td class="pos">555.03</td>
+            </tr><tr>
+                <td>2025-09-04</td><td>002884.SZ</td>
+                <td>800股</td><td>16.72</td>
+                <td>13376.0</td>
+                <td class="pos">395.03</td>
+            </tr><tr>
+                <td>2025-09-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.22</td>
+                <td>13776.0</td>
+                <td class="pos">795.03</td>
+            </tr><tr>
+                <td>2025-09-08</td><td>002884.SZ</td>
+                <td>800股</td><td>17.54</td>
+                <td>14032.0</td>
+                <td class="pos">1051.03</td>
+            </tr><tr>
+                <td>2025-09-09</td><td>002884.SZ</td>
+                <td>800股</td><td>17.31</td>
+                <td>13848.0</td>
+                <td class="pos">867.03</td>
+            </tr><tr>
+                <td>2025-09-10</td><td>002884.SZ</td>
+                <td>800股</td><td>17.27</td>
+                <td>13816.0</td>
+                <td class="pos">835.03</td>
+            </tr><tr>
+                <td>2025-09-11</td><td>002884.SZ</td>
+                <td>800股</td><td>17.37</td>
+                <td>13896.0</td>
+                <td class="pos">915.03</td>
+            </tr><tr>
+                <td>2025-09-12</td><td>002884.SZ</td>
+                <td>800股</td><td>17.1</td>
+                <td>13680.0</td>
+                <td class="pos">699.03</td>
+            </tr><tr>
+                <td>2025-09-15</td><td>002884.SZ</td>
+                <td>800股</td><td>17.01</td>
+                <td>13608.0</td>
+                <td class="pos">627.03</td>
+            </tr><tr>
+                <td>2025-09-16</td><td>002884.SZ</td>
+                <td>800股</td><td>17.05</td>
+                <td>13640.0</td>
+                <td class="pos">659.03</td>
+            </tr><tr>
+                <td>2025-09-17</td><td>002884.SZ</td>
+                <td>800股</td><td>17.03</td>
+                <td>13624.0</td>
+                <td class="pos">643.03</td>
+            </tr><tr>
+                <td>2025-09-18</td><td>002884.SZ</td>
+                <td>800股</td><td>17.22</td>
+                <td>13776.0</td>
+                <td class="pos">795.03</td>
+            </tr><tr>
+                <td>2025-09-19</td><td>002884.SZ</td>
+                <td>800股</td><td>17.2</td>
+                <td>13760.0</td>
+                <td class="pos">779.03</td>
+            </tr><tr>
+                <td>2025-09-22</td><td>002884.SZ</td>
+                <td>800股</td><td>17.71</td>
+                <td>14168.0</td>
+                <td class="pos">1187.03</td>
+            </tr><tr>
+                <td>2025-09-23</td><td>002884.SZ</td>
+                <td>800股</td><td>17.71</td>
+                <td>14168.0</td>
+                <td class="pos">1187.03</td>
+            </tr><tr>
+                <td>2025-09-24</td><td>002884.SZ</td>
+                <td>800股</td><td>17.41</td>
+                <td>13928.0</td>
+                <td class="pos">947.03</td>
+            </tr><tr>
+                <td>2025-09-25</td><td>002884.SZ</td>
+                <td>800股</td><td>17.0</td>
+                <td>13600.0</td>
+                <td class="pos">619.03</td>
+            </tr><tr>
+                <td>2025-09-26</td><td>002884.SZ</td>
+                <td>800股</td><td>17.05</td>
+                <td>13640.0</td>
+                <td class="pos">659.03</td>
+            </tr><tr>
+                <td>2025-10-13</td><td>002884.SZ</td>
+                <td>800股</td><td>16.88</td>
+                <td>13504.0</td>
+                <td class="pos">90.6</td>
+            </tr><tr>
+                <td>2025-10-14</td><td>002884.SZ</td>
+                <td>800股</td><td>17.07</td>
+                <td>13656.0</td>
+                <td class="pos">242.6</td>
+            </tr><tr>
+                <td>2025-10-15</td><td>002884.SZ</td>
+                <td>800股</td><td>17.33</td>
+                <td>13864.0</td>
+                <td class="pos">450.6</td>
+            </tr><tr>
+                <td>2025-10-16</td><td>002884.SZ</td>
+                <td>800股</td><td>17.25</td>
+                <td>13800.0</td>
+                <td class="pos">386.6</td>
+            </tr><tr>
+                <td>2025-10-17</td><td>002884.SZ</td>
+                <td>800股</td><td>16.82</td>
+                <td>13456.0</td>
+                <td class="pos">42.6</td>
+            </tr><tr>
+                <td>2025-11-03</td><td>002884.SZ</td>
+                <td>800股</td><td>17.41</td>
+                <td>13928.0</td>
+                <td class="neg">-21.94</td>
+            </tr><tr>
+                <td>2025-11-04</td><td>002884.SZ</td>
+                <td>800股</td><td>17.56</td>
+                <td>14048.0</td>
+                <td class="pos">98.06</td>
+            </tr><tr>
+                <td>2025-11-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.67</td>
+                <td>14136.0</td>
+                <td class="pos">186.06</td>
+            </tr><tr>
+                <td>2025-11-06</td><td>002884.SZ</td>
+                <td>800股</td><td>17.72</td>
+                <td>14176.0</td>
+                <td class="pos">226.06</td>
+            </tr><tr>
+                <td>2025-11-07</td><td>002884.SZ</td>
+                <td>800股</td><td>17.75</td>
+                <td>14200.0</td>
+                <td class="pos">250.06</td>
+            </tr><tr>
+                <td>2025-11-10</td><td>002884.SZ</td>
+                <td>800股</td><td>17.76</td>
+                <td>14208.0</td>
+                <td class="pos">258.06</td>
+            </tr><tr>
+                <td>2025-11-11</td><td>002884.SZ</td>
+                <td>800股</td><td>17.83</td>
+                <td>14264.0</td>
+                <td class="pos">314.06</td>
+            </tr><tr>
+                <td>2025-11-12</td><td>002884.SZ</td>
+                <td>800股</td><td>17.7</td>
+                <td>14160.0</td>
+                <td class="pos">210.06</td>
+            </tr><tr>
+                <td>2025-11-13</td><td>002884.SZ</td>
+                <td>800股</td><td>17.69</td>
+                <td>14152.0</td>
+                <td class="pos">202.06</td>
+            </tr><tr>
+                <td>2025-11-14</td><td>002884.SZ</td>
+                <td>800股</td><td>17.74</td>
+                <td>14192.0</td>
+                <td class="pos">242.06</td>
+            </tr><tr>
+                <td>2025-11-17</td><td>002884.SZ</td>
+                <td>800股</td><td>17.39</td>
+                <td>13912.0</td>
+                <td class="neg">-37.94</td>
+            </tr><tr>
+                <td>2025-11-18</td><td>002884.SZ</td>
+                <td>800股</td><td>17.22</td>
+                <td>13776.0</td>
+                <td class="neg">-173.94</td>
+            </tr><tr>
+                <td>2025-11-19</td><td>002884.SZ</td>
+                <td>800股</td><td>17.17</td>
+                <td>13736.0</td>
+                <td class="neg">-213.94</td>
+            </tr><tr>
+                <td>2025-11-20</td><td>002884.SZ</td>
+                <td>800股</td><td>17.26</td>
+                <td>13808.0</td>
+                <td class="neg">-141.94</td>
+            </tr><tr>
+                <td>2025-11-21</td><td>002884.SZ</td>
+                <td>800股</td><td>16.99</td>
+                <td>13592.0</td>
+                <td class="neg">-357.94</td>
+            </tr><tr>
+                <td>2025-11-24</td><td>002884.SZ</td>
+                <td>800股</td><td>17.23</td>
+                <td>13784.0</td>
+                <td class="neg">-165.94</td>
+            </tr><tr>
+                <td>2025-11-25</td><td>002884.SZ</td>
+                <td>800股</td><td>17.29</td>
+                <td>13832.0</td>
+                <td class="neg">-117.94</td>
+            </tr><tr>
+                <td>2025-11-26</td><td>002884.SZ</td>
+                <td>800股</td><td>17.52</td>
+                <td>14016.0</td>
+                <td class="pos">66.06</td>
+            </tr><tr>
+                <td>2025-11-27</td><td>002884.SZ</td>
+                <td>800股</td><td>17.44</td>
+                <td>13952.0</td>
+                <td class="pos">2.06</td>
+            </tr><tr>
+                <td>2025-11-28</td><td>002884.SZ</td>
+                <td>800股</td><td>17.42</td>
+                <td>13936.0</td>
+                <td class="neg">-13.94</td>
+            </tr><tr>
+                <td>2025-12-01</td><td>002884.SZ</td>
+                <td>800股</td><td>17.67</td>
+                <td>14136.0</td>
+                <td class="pos">186.06</td>
+            </tr><tr>
+                <td>2025-12-02</td><td>002884.SZ</td>
+                <td>800股</td><td>17.47</td>
+                <td>13976.0</td>
+                <td class="pos">26.06</td>
+            </tr><tr>
+                <td>2025-12-03</td><td>002884.SZ</td>
+                <td>800股</td><td>17.75</td>
+                <td>14200.0</td>
+                <td class="pos">250.06</td>
+            </tr><tr>
+                <td>2025-12-04</td><td>002884.SZ</td>
+                <td>800股</td><td>17.71</td>
+                <td>14168.0</td>
+                <td class="pos">218.06</td>
+            </tr><tr>
+                <td>2025-12-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.7</td>
+                <td>14160.0</td>
+                <td class="pos">210.06</td>
+            </tr><tr>
+                <td>2025-12-08</td><td>002884.SZ</td>
+                <td>800股</td><td>17.87</td>
+                <td>14296.0</td>
+                <td class="pos">346.06</td>
+            </tr><tr>
+                <td>2025-12-09</td><td>002884.SZ</td>
+                <td>800股</td><td>17.57</td>
+                <td>14056.0</td>
+                <td class="pos">106.06</td>
+            </tr><tr>
+                <td>2025-12-10</td><td>002884.SZ</td>
+                <td>800股</td><td>17.69</td>
+                <td>14152.0</td>
+                <td class="pos">202.06</td>
+            </tr><tr>
+                <td>2025-12-11</td><td>002884.SZ</td>
+                <td>800股</td><td>17.53</td>
+                <td>14024.0</td>
+                <td class="pos">74.06</td>
+            </tr><tr>
+                <td>2025-12-12</td><td>002884.SZ</td>
+                <td>800股</td><td>17.5</td>
+                <td>14000.0</td>
+                <td class="pos">50.06</td>
+            </tr><tr>
+                <td>2025-12-15</td><td>002884.SZ</td>
+                <td>800股</td><td>17.66</td>
+                <td>14128.0</td>
+                <td class="pos">178.06</td>
+            </tr><tr>
+                <td>2025-12-16</td><td>002884.SZ</td>
+                <td>800股</td><td>17.4</td>
+                <td>13920.0</td>
+                <td class="neg">-29.94</td>
+            </tr><tr>
+                <td>2025-12-17</td><td>002884.SZ</td>
+                <td>800股</td><td>17.46</td>
+                <td>13968.0</td>
+                <td class="pos">18.06</td>
+            </tr><tr>
+                <td>2025-12-18</td><td>002884.SZ</td>
+                <td>800股</td><td>17.66</td>
+                <td>14128.0</td>
+                <td class="pos">178.06</td>
+            </tr><tr>
+                <td>2025-12-19</td><td>002884.SZ</td>
+                <td>800股</td><td>17.81</td>
+                <td>14248.0</td>
+                <td class="pos">298.06</td>
+            </tr><tr>
+                <td>2025-12-22</td><td>002884.SZ</td>
+                <td>800股</td><td>17.74</td>
+                <td>14192.0</td>
+                <td class="pos">242.06</td>
+            </tr><tr>
+                <td>2025-12-23</td><td>002884.SZ</td>
+                <td>800股</td><td>18.07</td>
+                <td>14456.0</td>
+                <td class="pos">506.06</td>
+            </tr><tr>
+                <td>2025-12-24</td><td>002884.SZ</td>
+                <td>800股</td><td>18.03</td>
+                <td>14424.0</td>
+                <td class="pos">474.06</td>
+            </tr><tr>
+                <td>2025-12-25</td><td>002884.SZ</td>
+                <td>800股</td><td>18.18</td>
+                <td>14544.0</td>
+                <td class="pos">594.06</td>
+            </tr><tr>
+                <td>2025-12-26</td><td>002884.SZ</td>
+                <td>800股</td><td>17.94</td>
+                <td>14352.0</td>
+                <td class="pos">402.06</td>
+            </tr><tr>
+                <td>2025-12-29</td><td>002884.SZ</td>
+                <td>800股</td><td>17.78</td>
+                <td>14224.0</td>
+                <td class="pos">274.06</td>
+            </tr><tr>
+                <td>2025-12-30</td><td>002884.SZ</td>
+                <td>800股</td><td>17.75</td>
+                <td>14200.0</td>
+                <td class="pos">250.06</td>
+            </tr><tr>
+                <td>2025-12-31</td><td>002884.SZ</td>
+                <td>800股</td><td>17.69</td>
+                <td>14152.0</td>
+                <td class="pos">202.06</td>
+            </tr><tr>
+                <td>2026-01-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.73</td>
+                <td>14184.0</td>
+                <td class="pos">234.06</td>
+            </tr><tr>
+                <td>2026-01-06</td><td>002884.SZ</td>
+                <td>800股</td><td>17.82</td>
+                <td>14256.0</td>
+                <td class="pos">306.06</td>
+            </tr><tr>
+                <td>2026-01-07</td><td>002884.SZ</td>
+                <td>800股</td><td>17.8</td>
+                <td>14240.0</td>
+                <td class="pos">290.06</td>
+            </tr><tr>
+                <td>2026-01-08</td><td>002884.SZ</td>
+                <td>800股</td><td>17.31</td>
+                <td>13848.0</td>
+                <td class="neg">-101.94</td>
+            </tr><tr>
+                <td>2026-01-09</td><td>002884.SZ</td>
+                <td>800股</td><td>17.46</td>
+                <td>13968.0</td>
+                <td class="pos">18.06</td>
+            </tr><tr>
+                <td>2026-01-12</td><td>002884.SZ</td>
+                <td>800股</td><td>17.49</td>
+                <td>13992.0</td>
+                <td class="pos">42.06</td>
+            </tr><tr>
+                <td>2026-01-13</td><td>002884.SZ</td>
+                <td>800股</td><td>17.4</td>
+                <td>13920.0</td>
+                <td class="neg">-29.94</td>
+            </tr><tr>
+                <td>2026-01-14</td><td>002884.SZ</td>
+                <td>800股</td><td>17.28</td>
+                <td>13824.0</td>
+                <td class="neg">-125.94</td>
+            </tr><tr>
+                <td>2026-01-15</td><td>002884.SZ</td>
+                <td>800股</td><td>17.38</td>
+                <td>13904.0</td>
+                <td class="neg">-45.94</td>
+            </tr><tr>
+                <td>2026-01-16</td><td>002884.SZ</td>
+                <td>800股</td><td>17.38</td>
+                <td>13904.0</td>
+                <td class="neg">-45.94</td>
+            </tr><tr>
+                <td>2026-01-19</td><td>002884.SZ</td>
+                <td>800股</td><td>17.65</td>
+                <td>14120.0</td>
+                <td class="pos">170.06</td>
+            </tr><tr>
+                <td>2026-01-20</td><td>002884.SZ</td>
+                <td>800股</td><td>17.68</td>
+                <td>14144.0</td>
+                <td class="pos">194.06</td>
+            </tr><tr>
+                <td>2026-01-21</td><td>002884.SZ</td>
+                <td>800股</td><td>17.92</td>
+                <td>14336.0</td>
+                <td class="pos">386.06</td>
+            </tr><tr>
+                <td>2026-01-22</td><td>002884.SZ</td>
+                <td>800股</td><td>17.9</td>
+                <td>14320.0</td>
+                <td class="pos">370.06</td>
+            </tr><tr>
+                <td>2026-01-23</td><td>002884.SZ</td>
+                <td>800股</td><td>17.84</td>
+                <td>14272.0</td>
+                <td class="pos">322.06</td>
+            </tr><tr>
+                <td>2026-02-02</td><td>002884.SZ</td>
+                <td>800股</td><td>17.46</td>
+                <td>13968.0</td>
+                <td class="neg">-406.36</td>
+            </tr><tr>
+                <td>2026-02-03</td><td>002884.SZ</td>
+                <td>800股</td><td>17.58</td>
+                <td>14064.0</td>
+                <td class="neg">-310.36</td>
+            </tr><tr>
+                <td>2026-02-04</td><td>002884.SZ</td>
+                <td>800股</td><td>17.78</td>
+                <td>14224.0</td>
+                <td class="neg">-150.36</td>
+            </tr><tr>
+                <td>2026-02-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.89</td>
+                <td>14312.0</td>
+                <td class="neg">-62.36</td>
+            </tr><tr>
+                <td>2026-02-06</td><td>002884.SZ</td>
+                <td>800股</td><td>17.92</td>
+                <td>14336.0</td>
+                <td class="neg">-38.36</td>
+            </tr><tr>
+                <td>2026-03-02</td><td>002884.SZ</td>
+                <td>800股</td><td>18.14</td>
+                <td>14512.0</td>
+                <td class="neg">-30.53</td>
+            </tr><tr>
+                <td>2026-03-03</td><td>002884.SZ</td>
+                <td>800股</td><td>17.78</td>
+                <td>14224.0</td>
+                <td class="neg">-318.53</td>
+            </tr><tr>
+                <td>2026-03-04</td><td>002884.SZ</td>
+                <td>800股</td><td>17.47</td>
+                <td>13976.0</td>
+                <td class="neg">-566.53</td>
+            </tr><tr>
+                <td>2026-03-05</td><td>002884.SZ</td>
+                <td>800股</td><td>17.77</td>
+                <td>14216.0</td>
+                <td class="neg">-326.53</td>
+            </tr><tr>
+                <td>2026-03-06</td><td>002884.SZ</td>
+                <td>800股</td><td>18.05</td>
+                <td>14440.0</td>
+                <td class="neg">-102.53</td>
+            </tr><tr>
+                <td>2026-03-09</td><td>002884.SZ</td>
+                <td>800股</td><td>17.84</td>
+                <td>14272.0</td>
+                <td class="neg">-270.53</td>
+            </tr><tr>
+                <td>2026-03-10</td><td>002884.SZ</td>
+                <td>800股</td><td>17.85</td>
+                <td>14280.0</td>
+                <td class="neg">-262.53</td>
+            </tr><tr>
+                <td>2026-03-11</td><td>002884.SZ</td>
+                <td>800股</td><td>18.52</td>
+                <td>14816.0</td>
+                <td class="pos">273.47</td>
+            </tr><tr>
+                <td>2026-03-12</td><td>002884.SZ</td>
+                <td>800股</td><td>18.45</td>
+                <td>14760.0</td>
+                <td class="pos">217.47</td>
+            </tr><tr>
+                <td>2026-03-13</td><td>002884.SZ</td>
+                <td>800股</td><td>18.27</td>
+                <td>14616.0</td>
+                <td class="pos">73.47</td>
+            </tr></tbody>
+  </table>
+</div>
+
+</div><!-- container -->
+
+<script>
+// Tab切换
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ECharts收益走势图
+var dates = ['2024-01-02', '2024-01-03', '2024-01-04', '2024-01-05', '2024-01-08', '2024-01-09', '2024-01-10', '2024-01-11', '2024-01-12', '2024-01-15', '2024-01-16', '2024-01-17', '2024-01-18', '2024-01-19', '2024-01-22', '2024-01-23', '2024-01-24', '2024-01-25', '2024-01-26', '2024-01-29', '2024-01-30', '2024-01-31', '2024-02-01', '2024-02-02', '2024-02-05', '2024-02-06', '2024-02-07', '2024-02-08', '2024-02-19', '2024-02-20', '2024-02-21', '2024-02-22', '2024-02-23', '2024-02-26', '2024-02-27', '2024-02-28', '2024-02-29', '2024-03-01', '2024-03-04', '2024-03-05', '2024-03-06', '2024-03-07', '2024-03-08', '2024-03-11', '2024-03-12', '2024-03-13', '2024-03-14', '2024-03-15', '2024-03-18', '2024-03-19', '2024-03-20', '2024-03-21', '2024-03-22', '2024-03-25', '2024-03-26', '2024-03-27', '2024-03-28', '2024-03-29', '2024-04-01', '2024-04-02', '2024-04-03', '2024-04-08', '2024-04-09', '2024-04-10', '2024-04-11', '2024-04-12', '2024-04-15', '2024-04-16', '2024-04-17', '2024-04-18', '2024-04-19', '2024-04-22', '2024-04-23', '2024-04-24', '2024-04-25', '2024-04-26', '2024-04-29', '2024-04-30', '2024-05-06', '2024-05-07', '2024-05-08', '2024-05-09', '2024-05-10', '2024-05-13', '2024-05-14', '2024-05-15', '2024-05-16', '2024-05-17', '2024-05-20', '2024-05-21', '2024-05-22', '2024-05-23', '2024-05-24', '2024-05-27', '2024-05-28', '2024-05-29', '2024-05-30', '2024-05-31', '2024-06-03', '2024-06-04', '2024-06-05', '2024-06-06', '2024-06-07', '2024-06-11', '2024-06-12', '2024-06-13', '2024-06-14', '2024-06-17', '2024-06-18', '2024-06-19', '2024-06-20', '2024-06-21', '2024-06-24', '2024-06-25', '2024-06-26', '2024-06-27', '2024-06-28', '2024-07-01', '2024-07-02', '2024-07-03', '2024-07-04', '2024-07-05', '2024-07-08', '2024-07-09', '2024-07-10', '2024-07-11', '2024-07-12', '2024-07-15', '2024-07-16', '2024-07-17', '2024-07-18', '2024-07-19', '2024-07-22', '2024-07-23', '2024-07-24', '2024-07-25', '2024-07-26', '2024-07-29', '2024-07-30', '2024-07-31', '2024-08-01', '2024-08-02', '2024-08-05', '2024-08-06', '2024-08-07', '2024-08-08', '2024-08-09', '2024-08-12', '2024-08-13', '2024-08-14', '2024-08-15', '2024-08-16', '2024-08-19', '2024-08-20', '2024-08-21', '2024-08-22', '2024-08-23', '2024-08-26', '2024-08-27', '2024-08-28', '2024-08-29', '2024-08-30', '2024-09-02', '2024-09-03', '2024-09-04', '2024-09-05', '2024-09-06', '2024-09-09', '2024-09-10', '2024-09-11', '2024-09-12', '2024-09-13', '2024-09-18', '2024-09-19', '2024-09-20', '2024-09-23', '2024-09-24', '2024-09-25', '2024-09-26', '2024-09-27', '2024-09-30', '2024-10-08', '2024-10-09', '2024-10-10', '2024-10-11', '2024-10-14', '2024-10-15', '2024-10-16', '2024-10-17', '2024-10-18', '2024-10-21', '2024-10-22', '2024-10-23', '2024-10-24', '2024-10-25', '2024-10-28', '2024-10-29', '2024-10-30', '2024-10-31', '2024-11-01', '2024-11-04', '2024-11-05', '2024-11-06', '2024-11-07', '2024-11-08', '2024-11-11', '2024-11-12', '2024-11-13', '2024-11-14', '2024-11-15', '2024-11-18', '2024-11-19', '2024-11-20', '2024-11-21', '2024-11-22', '2024-11-25', '2024-11-26', '2024-11-27', '2024-11-28', '2024-11-29', '2024-12-02', '2024-12-03', '2024-12-04', '2024-12-05', '2024-12-06', '2024-12-09', '2024-12-10', '2024-12-11', '2024-12-12', '2024-12-13', '2024-12-16', '2024-12-17', '2024-12-18', '2024-12-19', '2024-12-20', '2024-12-23', '2024-12-24', '2024-12-25', '2024-12-26', '2024-12-27', '2024-12-30', '2024-12-31', '2025-01-02', '2025-01-03', '2025-01-06', '2025-01-07', '2025-01-08', '2025-01-09', '2025-01-10', '2025-01-13', '2025-01-14', '2025-01-15', '2025-01-16', '2025-01-17', '2025-01-20', '2025-01-21', '2025-01-22', '2025-01-23', '2025-01-24', '2025-01-27', '2025-02-05', '2025-02-06', '2025-02-07', '2025-02-10', '2025-02-11', '2025-02-12', '2025-02-13', '2025-02-14', '2025-02-17', '2025-02-18', '2025-02-19', '2025-02-20', '2025-02-21', '2025-02-24', '2025-02-25', '2025-02-26', '2025-02-27', '2025-02-28', '2025-03-03', '2025-03-04', '2025-03-05', '2025-03-06', '2025-03-07', '2025-03-10', '2025-03-11', '2025-03-12', '2025-03-13', '2025-03-14', '2025-03-17', '2025-03-18', '2025-03-19', '2025-03-20', '2025-03-21', '2025-03-24', '2025-03-25', '2025-03-26', '2025-03-27', '2025-03-28', '2025-03-31', '2025-04-01', '2025-04-02', '2025-04-03', '2025-04-07', '2025-04-08', '2025-04-09', '2025-04-10', '2025-04-11', '2025-04-14', '2025-04-15', '2025-04-16', '2025-04-17', '2025-04-18', '2025-04-21', '2025-04-22', '2025-04-23', '2025-04-24', '2025-04-25', '2025-04-28', '2025-04-29', '2025-04-30', '2025-05-06', '2025-05-07', '2025-05-08', '2025-05-09', '2025-05-12', '2025-05-13', '2025-05-14', '2025-05-15', '2025-05-16', '2025-05-19', '2025-05-20', '2025-05-21', '2025-05-22', '2025-05-23', '2025-05-26', '2025-05-27', '2025-05-28', '2025-05-29', '2025-05-30', '2025-06-03', '2025-06-04', '2025-06-05', '2025-06-06', '2025-06-09', '2025-06-10', '2025-06-11', '2025-06-12', '2025-06-13', '2025-06-16', '2025-06-17', '2025-06-18', '2025-06-19', '2025-06-20', '2025-06-23', '2025-06-24', '2025-06-25', '2025-06-26', '2025-06-27', '2025-06-30', '2025-07-01', '2025-07-02', '2025-07-03', '2025-07-04', '2025-07-07', '2025-07-08', '2025-07-09', '2025-07-10', '2025-07-11', '2025-07-14', '2025-07-15', '2025-07-16', '2025-07-17', '2025-07-18', '2025-07-21', '2025-07-22', '2025-07-23', '2025-07-24', '2025-07-25', '2025-07-28', '2025-07-29', '2025-07-30', '2025-07-31', '2025-08-01', '2025-08-04', '2025-08-05', '2025-08-06', '2025-08-07', '2025-08-08', '2025-08-11', '2025-08-12', '2025-08-13', '2025-08-14', '2025-08-15', '2025-08-18', '2025-08-19', '2025-08-20', '2025-08-21', '2025-08-22', '2025-08-25', '2025-08-26', '2025-08-27', '2025-08-28', '2025-08-29', '2025-09-01', '2025-09-02', '2025-09-03', '2025-09-04', '2025-09-05', '2025-09-08', '2025-09-09', '2025-09-10', '2025-09-11', '2025-09-12', '2025-09-15', '2025-09-16', '2025-09-17', '2025-09-18', '2025-09-19', '2025-09-22', '2025-09-23', '2025-09-24', '2025-09-25', '2025-09-26', '2025-09-29', '2025-09-30', '2025-10-09', '2025-10-10', '2025-10-13', '2025-10-14', '2025-10-15', '2025-10-16', '2025-10-17', '2025-10-20', '2025-10-21', '2025-10-22', '2025-10-23', '2025-10-24', '2025-10-27', '2025-10-28', '2025-10-29', '2025-10-30', '2025-10-31', '2025-11-03', '2025-11-04', '2025-11-05', '2025-11-06', '2025-11-07', '2025-11-10', '2025-11-11', '2025-11-12', '2025-11-13', '2025-11-14', '2025-11-17', '2025-11-18', '2025-11-19', '2025-11-20', '2025-11-21', '2025-11-24', '2025-11-25', '2025-11-26', '2025-11-27', '2025-11-28', '2025-12-01', '2025-12-02', '2025-12-03', '2025-12-04', '2025-12-05', '2025-12-08', '2025-12-09', '2025-12-10', '2025-12-11', '2025-12-12', '2025-12-15', '2025-12-16', '2025-12-17', '2025-12-18', '2025-12-19', '2025-12-22', '2025-12-23', '2025-12-24', '2025-12-25', '2025-12-26', '2025-12-29', '2025-12-30', '2025-12-31', '2026-01-05', '2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09', '2026-01-12', '2026-01-13', '2026-01-14', '2026-01-15', '2026-01-16', '2026-01-19', '2026-01-20', '2026-01-21', '2026-01-22', '2026-01-23', '2026-01-26', '2026-01-27', '2026-01-28', '2026-01-29', '2026-01-30', '2026-02-02', '2026-02-03', '2026-02-04', '2026-02-05', '2026-02-06', '2026-02-09', '2026-02-10', '2026-02-11', '2026-02-12', '2026-02-13', '2026-02-24', '2026-02-25', '2026-02-26', '2026-02-27', '2026-03-02', '2026-03-03', '2026-03-04', '2026-03-05', '2026-03-06', '2026-03-09', '2026-03-10', '2026-03-11', '2026-03-12', '2026-03-13', '2026-03-16', '2026-03-17', '2026-03-18', '2026-03-19', '2026-03-20'];
+var equity = [100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0, 101875.3, 101896.3, 100666.3, 99419.3, 97778.3, 98213.67, 98213.67, 98213.67, 98213.67, 98213.67, 98564.91, 97463.91, 100672.91, 101456.51, 102408.51, 104080.95, 104161.95, 104741.95, 105630.74, 106332.08, 106667.76, 106667.76, 106667.76, 106667.76, 106667.76, 104838.66, 101918.66, 102432.66, 102788.66, 104380.66, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 103829.98, 104140.78, 103098.78, 104104.78, 102746.78, 102632.78, 104526.78, 103496.78, 105089.78, 105398.78, 105274.94, 104944.69, 104109.69, 104390.69, 105600.69, 103079.69, 101788.69, 103179.69, 104344.26, 105347.21, 105505.21, 106363.03, 106728.03, 107764.03, 106930.03, 109779.03, 112231.2, 114475.2, 116293.2, 117798.2, 118222.89, 119232.71, 119363.71, 121441.71, 121262.53, 120925.53, 119734.84, 119734.84, 119734.84, 119734.84, 116730.64, 119268.64, 121366.83, 123794.83, 123568.37, 124080.74, 124927.74, 123395.15, 123185.15, 123398.15, 127042.04, 126984.04, 130159.04, 130579.61, 131801.61, 132310.64, 132310.64, 132310.64, 132310.64, 132310.64, 132310.64, 132310.64, 132820.5, 132182.5, 131423.5, 130723.5, 130525.5, 130525.5, 132250.5, 131875.5, 130751.5, 129275.5, 128196.39, 128196.39, 128196.39, 128196.39, 128196.39, 128196.39, 128196.39, 128196.39, 128196.39, 128310.94, 128577.94, 129690.94, 130098.94, 127758.94, 127838.69, 127976.69, 127301.69, 125728.69, 124632.69, 123713.4, 123713.4, 123713.4, 123713.4, 123713.4, 124837.91, 126714.91, 126701.48, 127701.48, 126715.48, 127130.45, 129239.45, 129182.45, 130090.45, 129846.45, 129690.24, 129690.24, 129690.24, 129690.24, 129690.24, 130676.82, 130193.82, 129641.82, 130196.82, 131564.82, 131448.79, 131448.79, 131448.79, 131448.79, 131448.79, 133069.38, 134419.38, 135346.38, 135522.38, 135652.38, 136506.33, 138073.33, 139327.97, 136804.97, 139002.97, 140859.97, 142472.97, 145909.97, 146972.91, 146969.91, 147053.98, 148260.98, 146836.78, 147971.78, 148625.78, 147516.13, 144599.13, 141370.13, 139750.13, 141934.13, 144997.13, 143211.13, 143102.13, 145356.65, 144422.65, 143790.57, 145060.57, 145203.57, 142594.57, 143792.57, 144130.11, 143230.11, 144379.11, 144393.11, 142921.11, 142746.93, 142746.93, 142746.93, 142746.93, 144964.43, 145498.43, 147209.43, 144999.43, 141192.43, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 142126.35, 143814.21, 143416.21, 143328.21, 144203.21, 144733.93, 144733.41, 143858.41, 142697.41, 143600.41, 141942.41, 142009.41, 142154.41, 142367.41, 141631.91, 139251.91, 139736.55, 140758.55, 140959.55, 139929.55, 140655.55, 141091.55, 139852.55, 138939.55, 138371.55, 139857.55, 140216.55, 139029.55, 139690.55, 138391.55, 138799.55, 138753.55, 137601.55, 139842.55, 139708.55, 141879.55, 141922.55, 142456.55, 143998.55, 145103.89, 144845.89, 144792.91, 145294.91, 145618.91, 146563.91, 147007.91, 145226.91, 144914.91, 147008.91, 148156.91, 146135.91, 146351.91, 146309.91, 147326.91, 148510.91, 148795.91, 148608.91, 150707.91, 151192.91, 151106.19, 151106.19, 151106.19, 151106.19, 151106.19, 147668.03, 149893.03, 151247.03, 150748.03, 149991.03, 151397.11, 151397.11, 151397.11, 151397.11, 151397.11, 151397.11, 151397.11, 151397.11, 151397.11, 150020.55, 145874.55, 144137.55, 145065.55, 147511.55, 145574.84, 147414.84, 148658.84, 147723.84, 147500.84, 147161.91, 147161.91, 147161.91, 147161.91, 147161.91];
+var bench = [100000.0, 99762.28, 98839.46, 98309.68, 97038.4, 97228.58, 96774.7, 97322.19, 96982.59, 96886.62, 97476.04, 95355.77, 96703.83, 96557.65, 95055.15, 95439.93, 96774.11, 98717.5, 98448.77, 97567.0, 95827.07, 94950.32, 95020.01, 93895.49, 94509.43, 97795.27, 98738.46, 99367.46, 100515.6, 100723.49, 102082.48, 102962.48, 103053.14, 101978.83, 103202.27, 101887.28, 103830.97, 104472.37, 104563.03, 105290.65, 104863.64, 104233.76, 104682.33, 105992.0, 106235.03, 105492.93, 105193.5, 105422.95, 106413.39, 105648.56, 105877.42, 105750.73, 104684.99, 104116.82, 104648.07, 103438.51, 103975.08, 104462.92, 106180.7, 105738.63, 105358.28, 104431.32, 104345.09, 103495.21, 103481.33, 102642.67, 104805.47, 103684.2, 105287.4, 105417.34, 104586.35, 104268.61, 103539.8, 103994.57, 104250.3, 105844.64, 107015.22, 106438.79, 108018.37, 108051.74, 107201.56, 108215.63, 108266.42, 108219.47, 107993.86, 107078.71, 107501.0, 108611.63, 108995.23, 108558.18, 108802.99, 107543.23, 106352.86, 107363.68, 106579.95, 106708.4, 106141.13, 105716.18, 105976.94, 106771.89, 106155.3, 106080.29, 105544.61, 104622.38, 104659.0, 104127.75, 104582.52, 104425.12, 104702.41, 104205.12, 103452.98, 103226.78, 102671.31, 102112.89, 102773.19, 102001.27, 102223.93, 102711.77, 102523.07, 102275.61, 101755.87, 101320.3, 100455.06, 101578.69, 101258.58, 102416.17, 102541.08, 102654.78, 103305.33, 103402.78, 103974.19, 104508.39, 103796.71, 101580.76, 100939.65, 100381.53, 100677.43, 100129.64, 99498.87, 101645.72, 100972.14, 99942.12, 98729.31, 98719.27, 98675.27, 98718.09, 98384.1, 98213.71, 98465.6, 97722.92, 98688.85, 98797.53, 99132.4, 98415.7, 98089.09, 97838.09, 98252.99, 98165.28, 97607.45, 97051.4, 96790.94, 98082.89, 96416.79, 96665.44, 96037.33, 96202.7, 95422.8, 94288.84, 94371.82, 94087.44, 93684.06, 93293.66, 93640.94, 94380.08, 94528.03, 94873.83, 98982.98, 100448.27, 104694.44, 109370.86, 118648.4, 125684.0, 116821.36, 118056.02, 114789.37, 116979.64, 113868.62, 113148.08, 111867.35, 115913.3, 116207.72, 116874.51, 117330.16, 116019.61, 116834.35, 117062.91, 115896.17, 114856.7, 114903.66, 114873.54, 116490.03, 119437.45, 118838.28, 122423.85, 121193.91, 121993.59, 120653.21, 121395.9, 119291.27, 117200.82, 116655.99, 117438.84, 117701.06, 117805.31, 114155.36, 113635.33, 113401.75, 115376.14, 114357.64, 115657.86, 116574.78, 116700.58, 116070.7, 115805.81, 117328.1, 117134.08, 117992.53, 117791.43, 118962.9, 116148.07, 115517.89, 115818.8, 116405.27, 116510.7, 115987.42, 116159.58, 117639.64, 117696.93, 117751.56, 117561.09, 118093.23, 116199.15, 112817.64, 111481.68, 111298.89, 112100.34, 111896.88, 111621.07, 110221.33, 109926.91, 112821.77, 112097.98, 112226.44, 112579.62, 113091.68, 113178.2, 112127.22, 112325.66, 113185.58, 112719.59, 112069.93, 113480.0, 114952.68, 115199.55, 114670.37, 115754.72, 115320.03, 116320.23, 116567.99, 115545.65, 116354.19, 116021.68, 117484.61, 117227.1, 115925.7, 116938.3, 117179.85, 114874.42, 114827.76, 114731.79, 115244.14, 116829.03, 116467.88, 116018.72, 116391.39, 115972.36, 115510.21, 118315.0, 118026.49, 118349.26, 118421.6, 117382.73, 115602.34, 116197.38, 116122.08, 115739.96, 116125.33, 115616.22, 114793.51, 114804.44, 114707.28, 114031.33, 105997.31, 107808.11, 108872.09, 110299.29, 110754.06, 111008.61, 111070.33, 111412.58, 111394.86, 111403.72, 111768.72, 111741.26, 111827.78, 111753.36, 111831.03, 111672.45, 111479.32, 111346.14, 112467.41, 113149.26, 113777.37, 113578.34, 114890.96, 115057.81, 116444.25, 115380.87, 114846.07, 114493.48, 115114.21, 115651.96, 115577.83, 114644.68, 113990.28, 113378.71, 113285.4, 113948.65, 113403.22, 113751.09, 114245.13, 114505.59, 114399.87, 114732.68, 114148.57, 115009.67, 114937.91, 114110.47, 114394.55, 114293.56, 114429.11, 113487.68, 113592.51, 113925.02, 115287.26, 116942.14, 116527.23, 115810.83, 116233.7, 116430.97, 116458.13, 117178.38, 117595.64, 117092.74, 118075.51, 117867.32, 118417.17, 118558.63, 118643.08, 118684.13, 118333.9, 119139.78, 119850.28, 120649.37, 121634.21, 121658.13, 122522.48, 121876.36, 122132.09, 122610.48, 122587.45, 120353.48, 119743.38, 120209.07, 121176.19, 121472.68, 121507.52, 121221.08, 121739.04, 122368.63, 123335.74, 123239.18, 124096.74, 125191.13, 124717.47, 126135.81, 126628.08, 129283.74, 131977.5, 131486.41, 129523.82, 131816.85, 132790.76, 133586.61, 132604.43, 131700.21, 128906.05, 131714.68, 131928.77, 131004.18, 131272.9, 134304.78, 133536.11, 133862.71, 133575.68, 134393.08, 132830.63, 132943.14, 133554.12, 133470.55, 134837.51, 135647.23, 134364.43, 136431.56, 137041.06, 139072.45, 136336.47, 135661.7, 134039.9, 136025.22, 136383.42, 133306.66, 134015.09, 136071.88, 135620.06, 136026.7, 137631.37, 139265.58, 138555.38, 140205.24, 139085.15, 137040.47, 137416.39, 136391.69, 136644.47, 138597.61, 138166.17, 138646.33, 137380.07, 137195.21, 138853.63, 136670.46, 135781.89, 134900.11, 135493.67, 134804.44, 131516.53, 131352.34, 132602.95, 133407.06, 133341.21, 133673.72, 135145.22, 134490.82, 133803.36, 134261.67, 135382.93, 136481.76, 135786.91, 135598.21, 134427.33, 135276.92, 134423.79, 132814.09, 135245.32, 134445.35, 134899.82, 136182.62, 136451.64, 136845.28, 137095.69, 137529.79, 137002.08, 137353.79, 136723.61, 139316.67, 141470.61, 141056.59, 139904.32, 140532.43, 141447.87, 140594.74, 140030.71, 140311.25, 139733.64, 139810.12, 139350.04, 139473.77, 139492.67, 138866.33, 138998.04, 138960.53, 139323.76, 140383.3, 138979.73, 136016.06, 137614.54, 138753.53, 137919.0, 137127.0, 139355.35, 139510.09, 139200.61, 139370.71, 137623.4, 139015.16, 139852.35, 139585.98, 139107.0, 139639.14, 137490.22, 135916.84, 137247.77, 137624.29, 136296.01, 138047.16, 138925.39, 138425.15, 137881.2, 137952.66, 136945.09, 137561.98, 135344.84, 134865.56];
+var excess = [0.0, 0.2377, 1.1605, 1.6903, 2.9616, 2.7714, 3.2253, 2.6778, 3.0174, 3.1134, 2.524, 4.6442, 3.2962, 3.4424, 4.9449, 4.5601, 3.2259, 1.2825, 1.5512, 2.433, 4.1729, 5.0497, 4.98, 6.1045, 5.4906, 2.2047, 1.2615, 0.6325, -0.5156, -0.7235, -2.0825, -2.9625, -3.0531, -1.9788, -3.2023, -1.8873, -3.831, -4.4724, -4.563, -5.2906, -4.8636, -4.2338, -4.6823, -5.992, -6.235, -5.4929, -5.1935, -5.4229, -6.4134, -5.6486, -5.8774, -5.7507, -4.685, -4.1168, -4.6481, -3.4385, -3.9751, -4.4629, -6.1807, -5.7386, -5.3583, -4.4313, -4.3451, -3.4952, -3.4813, -2.6427, -4.8055, -3.6842, -5.2874, -5.4173, -4.5864, -4.2686, -3.5398, -3.9946, -4.2503, -5.8446, -7.0152, -6.4388, -8.0184, -8.0517, -7.2016, -8.2156, -8.2664, -8.2195, -7.9939, -7.0787, -7.501, -8.6116, -8.9952, -8.5582, -8.803, -7.5432, -6.3529, -7.3637, -6.58, -6.7084, -6.1411, -5.7162, -5.9769, -6.7719, -6.1553, -6.0803, -5.5446, -4.6224, -4.659, -4.1278, -4.5825, -4.4251, -4.7024, -4.2051, -3.453, -3.2268, -2.6713, -2.1129, -2.7732, -2.0013, -2.2239, -2.7118, -2.5231, -2.2756, -1.7559, -1.3203, -0.4551, -1.5787, -1.2586, -2.4162, -2.5411, -2.6548, -3.3053, -3.4028, -3.9742, -4.5084, -3.7967, -1.5808, -0.9397, -0.3815, -0.6774, -0.1296, 0.5011, -1.6457, -0.9721, 0.0579, 1.2707, 1.2807, 1.3247, 1.2819, 1.6159, 1.7863, 1.5344, 2.2771, 1.3111, 1.2025, 0.8676, 1.5843, 1.9109, 2.1619, 1.747, 1.8347, 2.3926, 2.9486, 3.2091, 1.9171, 3.5832, 3.3346, 3.9627, 3.7973, 4.5772, 5.7112, 5.6282, 5.9126, 6.3159, 6.7063, 6.3591, 5.6199, 5.472, 5.1262, 1.017, -0.4483, -4.6944, -9.3709, -18.6484, -25.684, -16.8214, -18.056, -14.7894, -16.9796, -13.8686, -13.1481, -11.8674, -15.9133, -16.2077, -16.8745, -17.3302, -16.0196, -16.8343, -17.0629, -15.8962, -14.8567, -14.9037, -14.8735, -16.49, -19.4374, -18.8383, -22.4238, -21.1939, -20.1183, -18.7569, -20.7296, -19.872, -19.4225, -18.4423, -19.2252, -19.4874, -19.5916, -15.9417, -15.0704, -15.9378, -14.7032, -12.9011, -13.2494, -12.4938, -12.5386, -11.3287, -10.1751, -10.996, -10.4663, -11.3248, -11.1237, -12.2951, -9.4803, -10.6792, -13.9001, -13.9726, -13.722, -11.6068, -12.3296, -13.8097, -13.867, -13.9216, -13.7311, -14.2633, -12.3692, -8.9877, -7.6517, -7.4689, -8.2704, -8.0669, -7.7911, -6.3914, -6.0969, -8.9918, -8.268, -8.3965, -8.7496, -9.2617, -9.3482, -8.2972, -8.4957, -9.3556, -8.8896, -8.2399, -9.65, -11.1227, -11.0588, -11.5716, -11.6499, -12.5733, -13.6874, -12.0412, -12.0489, -11.2644, -10.6229, -12.2097, -12.2824, -11.816, -12.5476, -11.5792, -11.7947, -13.0391, -11.5521, -10.8999, -11.4818, -10.9627, -9.6557, -9.6634, -8.2083, -8.5802, -8.536, -5.7953, -3.8741, -2.1284, 0.4155, 2.6205, 3.0353, 3.2416, 5.7018, 5.1372, 5.3093, 4.9413, 4.9304, 5.0276, 5.7035, 10.7333, 11.4605, 12.4947, 13.4955, 12.8143, 13.0721, 13.8574, 11.9826, 11.7903, 11.9944, 15.2733, 15.2428, 18.3313, 18.8262, 19.9706, 20.6382, 20.8313, 20.9645, 19.8432, 19.1614, 18.5333, 18.7323, 17.9295, 17.1247, 14.9792, 15.3426, 15.6794, 16.032, 17.1363, 16.2235, 15.1737, 14.6308, 14.2061, 14.8177, 14.911, 14.2477, 14.7932, 14.4453, 13.9513, 13.6908, 13.7965, 13.5783, 14.4294, 14.6813, 15.161, 13.6485, 13.4441, 13.6831, 12.8726, 12.241, 11.0402, 9.7884, 8.4261, 6.7713, 7.1862, 7.9026, 8.6042, 10.2839, 10.2433, 10.5231, 9.1198, 10.0377, 11.1639, 11.3151, 11.6733, 11.2878, 11.0472, 11.0061, 11.3563, 10.5505, 9.84, 10.0275, 8.5596, 7.9837, 7.6743, 9.6885, 9.3167, 8.8383, 8.8613, 11.0953, 11.7054, 12.8603, 13.2432, 13.8737, 14.0149, 14.4313, 14.7673, 15.7047, 15.9922, 13.5658, 14.9062, 15.6688, 17.7555, 19.7742, 20.3448, 17.6862, 15.0765, 16.7746, 17.313, 16.1549, 15.835, 13.9295, 11.9947, 9.6699, 10.8441, 10.2195, 13.0684, 12.207, 11.8292, 11.0519, 10.8865, 9.9279, 11.4849, 10.8105, 9.7639, 10.8494, 10.576, 9.7596, 9.5416, 8.7459, 8.5567, 6.3154, 5.7059, 3.6745, 6.4105, 9.3027, 11.4585, 11.1842, 8.616, 7.8858, 8.1113, 6.0545, 6.5063, 6.0996, 4.495, 2.8608, 3.571, 1.9211, 3.0412, 5.0859, 6.3978, 7.0245, 6.6837, 5.6056, 6.5678, 6.0871, 6.4783, 5.5022, 4.7468, 5.272, 6.2275, 7.2543, 6.8737, 6.8275, 7.7354, 8.3842, 8.1556, 7.5525, 6.5883, 6.9818, 5.9463, 5.3617, 5.1362, 4.1099, 4.4746, 3.7348, 3.2426, 4.0923, 3.9642, 3.5226, 4.3298, 4.7875, 4.5972, 5.2632, 6.9797, 5.7399, 6.0049, 7.1533, 8.0082, 7.3161, 7.7908, 7.9411, 8.8953, 7.2472, 5.5373, 4.1703, 5.0106, 6.4765, 6.709, 5.5412, 6.3212, 5.9987, 7.5933, 8.7008, 9.4459, 9.1351, 11.2152, 12.3266, 12.1082, 12.1457, 11.7824, 10.7229, 12.1265, 11.652, 12.2785, 12.4935, 12.829, 12.864, 12.0418, 11.887, 12.1965, 12.0264, 13.7737, 12.3819, 11.5448, 11.8111, 12.2901, 10.3814, 8.3843, 8.2207, 7.8178, 9.8873, 9.2788, 9.3677, 9.7334, 9.2987, 9.6196, 9.2093, 10.2168, 9.5999, 11.8171, 12.2964];
+
+// 转为收益率(%)
+var strategyRet = equity.map(function(v){ return ((v / equity[0]) - 1) * 100; });
+var benchRet = bench.length > 0 ? bench.map(function(v){ return ((v / bench[0]) - 1) * 100; }) : [];
+
+var chart = echarts.init(document.getElementById('equityChart'));
+var series = [
+  { name:'策略收益', type:'line', data:strategyRet, lineStyle:{width:2},
+     itemStyle:{color:'#e53e3e'}, showSymbol:false },
+];
+if (benchRet.length > 0) {
+  series.push({ name:'沪深300', type:'line', data:benchRet, lineStyle:{width:2},
+     itemStyle:{color:'#3182ce'}, showSymbol:false });
+}
+if (excess.length > 0) {
+  series.push({ name:'超额收益', type:'line', data:excess, lineStyle:{width:1.5, type:'dashed'},
+     itemStyle:{color:'#38a169'}, showSymbol:false, yAxisIndex:0 });
+}
+
+chart.setOption({
+  tooltip: { trigger:'axis',
+    formatter: function(params) {
+      var s = params[0].name + '<br/>';
+      params.forEach(function(p) {
+        s += p.marker + p.seriesName + ': ' + p.value.toFixed(2) + '%<br/>';
+      });
+      return s;
+    }
+  },
+  legend: { top:0 },
+  grid: { left:'3%', right:'3%', bottom:'10%', containLabel:true },
+  xAxis: { type:'category', data:dates, axisLabel:{rotate:30} },
+  yAxis: { type:'value', axisLabel:{formatter:'{value}%'} },
+  dataZoom: [{ type:'inside' }, { type:'slider' }],
+  series: series
+});
+window.addEventListener('resize', function(){ chart.resize(); });
+</script>
+
+</body>
+</html>

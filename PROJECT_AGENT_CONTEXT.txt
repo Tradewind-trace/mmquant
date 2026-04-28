@@ -1,0 +1,208 @@
+TDX Auto Trading System - Agent 快速对接文档
+更新日期: 2026-04-21
+工作目录: D:\eureka_quant
+
+====================
+1) 项目定位
+====================eureka_quant
+这是一个 A 股自动化交易与研究系统，核心包含:
+- 实盘交易执行: 通达信数据 + 同花顺下单(easytrader)
+- 多策略框架: 搅屎棍 / 炸板 / 默认突破
+- 组合级回测引擎 v2: T+1/涨跌停/延迟执行/完整费用
+- 监控仪表盘: Flask + ECharts
+- 因子研究框架: pyqlib + 自建因子计算/评估流水线
+
+====================
+2) 当前模块结构(重构后)
+====================
+- run.py
+  统一入口，支持命令: trade / scan / backtest / dashboard / research
+
+- core/
+  models.py: TradeSignal, AccountInfo, BacktestResult, BacktestStrategy
+
+- data/
+  tqcenter.py: 通达信 SDK 封装(含 TPythClient.dll 调用)
+  realtime.py: 新浪实时行情
+  quote_cache.py: 行情缓存线程
+  db.py: MySQL 持久化
+
+- strategy/
+  default_strategy.py: 默认突破策略
+  zhaban.py: 炸板策略(含扫描与回测策略)
+  jiaoshigun.py: 搅屎棍策略(含扫描与回测策略)
+
+- backtest/
+  engine.py: 回测引擎 v2
+  reports/: 回测 HTML 报告输出目录
+
+- trade/
+  executor.py: Trader + LocalAccount + 主循环
+  notify.py: 邮件通知与交易汇总
+
+- monitor/
+  dashboard.py: Flask Web 面板
+  metrics.py: 系统/账户/交易指标汇总
+  templates/dashboard.html: 面板页面
+
+- factors/
+  data_converter.py: 通达信 -> QLib 二进制数据导出
+  base.py: FactorBase / FactorEngine / 20个内置因子
+  evaluator.py: IC/IR/分组回测/IC衰减/HTML报告
+  research.py: 因子研究一键流水线
+
+- scripts/
+  m1.py, mtest.py, tdxdata_test.py
+
+====================
+3) 关键依赖与环境
+====================
+- OS: Windows
+- Python: 3.12 (venv: tdxquant)
+- pyqlib: 已安装，版本 0.9.7
+- 通达信 DLL: D:\tongdaxin\PYPlugins\TPythClient.dll
+- MySQL: 可选(库名 tdx_trading)
+- 同花顺下单程序: xiadan.exe (由 easytrader 控制)
+
+建议激活环境:
+  tdxquant\Scripts\activate
+
+====================
+4) 一键命令速查
+====================
+- 实盘交易
+  python run.py trade [default|zhaban|jiaoshigun] [--force]
+
+- 收盘扫描
+  python run.py scan [zhaban|jiaoshigun]
+
+- 回测
+  python run.py backtest [zhaban|jiaoshigun|breakout] [start] [end] [cash] ...
+
+- 监控面板
+  python run.py dashboard [--port 5000]
+
+- 因子研究(完整流程)
+  python run.py research --start 20230101 --pool csi300 --horizon 5
+
+- 因子研究(只导出 QLib 数据)
+  python run.py research --convert-only --start 20200101 --output factors/qlib_data
+
+====================
+5) 回测引擎 v2 规则要点
+====================
+文件: backtest/engine.py
+- T+1: 当日买入次日才能卖
+- 涨跌停: 涨停买不到, 跌停卖不掉
+- 延迟执行: T日信号 -> T+1开盘成交
+- 费用: 佣金(万三, 最低5元) + 印花税(卖出万五) + 过户费(万一)
+- 成交量约束: 单笔买入不超过当日成交量20%
+
+====================
+6) 因子研究模块工作机制(机器学习因子挖掘)
+====================
+主入口: factors/research.py
+
+流水线步骤:
+1. 选股票池
+   - all / csi300 / csi500
+2. 拉取日线
+   - 通过 data.tqcenter.tq.get_market_data 拉取前复权 OHLCV
+3. 计算因子
+   - FactorEngine 对每只股票逐因子计算
+4. 评估因子
+   - FactorEvaluator 计算:
+     a) IC 序列(默认 spearman)
+     b) IC均值/标准差/IR/正IC占比
+     c) 分组回测(G1..GN + long_short)
+     d) IC 衰减(1/3/5/10/20天)
+5. 生成 HTML 报告
+   - 输出到 factors/reports/factor_report_*.html
+
+内置因子(20个):
+- 动量: MOM_5/10/20/60, ROC_12
+- 波动: VOL_20/60, ATR_14, AMP_20
+- 成交量: VRATIO_5/20, OBV, TURN_20
+- 量价关系: PV_CORR_10/20
+- 技术指标: RSI_6/14, MACD, BIAS_5/20
+
+可扩展方式:
+- 新建类继承 FactorBase，实现 name + compute(df)
+- 挂入 FactorEngine 即可参与全流程评估
+
+====================
+7) 数据存储与持久化
+====================
+本地 JSON:
+- account_state.json: 账户状态
+- trade_log.json: 交易日志(滚动)
+- jiaoshigun_targets.json: 扫描目标
+
+MySQL 表(6张):
+- trade_log
+- account_snapshot
+- position_snapshot
+- daily_kline
+- scan_result
+- order_track
+
+说明:
+- data/db.py 设计为故障降级, DB异常不阻塞主流程
+- DB_ENABLED 可关闭数据库写入
+
+====================
+8) 已完成的重要重构与修复
+====================
+- 目录按功能重组: core/data/strategy/backtest/trade/monitor/scripts/factors
+- signal.py -> core/models.py (避免与 stdlib signal 冲突)
+- ths.trade.py -> trade/executor.py (可导入)
+- 统一入口 run.py 已就位
+- DLL 路径修复: data/tqcenter.py 使用 parents[2] 定位 TPythClient.dll
+- 旧脚本与导入路径已适配新结构
+- 全部关键 Python 文件已通过语法检查
+- pyqlib 安装完成并验证可 import
+
+====================
+9) 目前重点状态
+====================
+- 实盘交易框架: 可用
+- 回测引擎 v2: 可用
+- 监控面板: 可用
+- 因子研究框架(基础版): 已完成并可运行
+- QLib 深度模型训练链路: 待按研究需求继续扩展
+- QMT 对接: 尚未开始(等待券商账号/环境信息)
+
+====================
+10) 下一步建议(给下一位 agent)
+====================
+优先级 P0:
+1. 跑一次小样本因子研究验证端到端
+   命令示例:
+   python run.py research --pool csi300 --start 20240101 --horizon 5
+2. 检查 factors/reports 报告中的 IR 排名前10因子
+3. 将排名靠前因子组合成策略信号, 对接 backtest/engine.py 做组合回测
+
+优先级 P1:
+4. 新增行业/财务因子(结合 tqcenter 财务字段)
+5. 增加因子去极值/标准化/中性化处理
+6. 增加 walk-forward 或时间分层验证, 降低过拟合
+
+优先级 P2:
+7. QLib 原生模型训练(如 LightGBM)与信号集成
+8. 与实盘策略模块做研究->交易闭环自动化
+
+====================
+11) 常见坑位
+====================
+- Windows 路径转义问题: 在 Python 字符串内尽量用正斜杠或原始字符串
+- 通达信需在线: 因子研究拉数据时必须保证接口可连
+- easytrader GUI 自动化对焦点敏感: 下单时避免人工干预窗口
+- MySQL 可选但配置错误会产生警告日志, 不会阻断主流程
+
+====================
+12) 交接给 Agent 的建议提示词
+====================
+建议在下次对话中先上传本文件，并补充一句:
+"请先基于 PROJECT_AGENT_CONTEXT.txt 理解项目现状，再继续执行: <你的任务>"
+
+(文档结束)
